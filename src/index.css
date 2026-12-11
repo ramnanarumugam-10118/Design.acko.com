@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+/* Tokens first: tokens.css defines the values, theme.css maps them to Tailwind
+   (including --spacing: 0.0625rem, so p-16 = 16px). Don't override --spacing. */
+@import "@acko/tokens/tokens.css";
+@import "@acko/tokens/theme.css";
+
+/* One stylesheet per installed @acko component package. */
+@import "@acko/css/accordion.css";
+@import "@acko/css/alert.css";
+@import "@acko/css/avatar.css";
+@import "@acko/css/badge.css";
+@import "@acko/css/breadcrumb.css";
+@import "@acko/css/button.css";
+@import "@acko/css/calendar.css";
+@import "@acko/css/card.css";
+@import "@acko/css/checkbox.css";
+@import "@acko/css/chip.css";
+@import "@acko/css/dialog.css";
+@import "@acko/css/drawer.css";
+@import "@acko/css/dropdown.css";
+@import "@acko/css/form.css";
+@import "@acko/css/input-group.css";
+@import "@acko/css/label.css";
+@import "@acko/css/otp-input.css";
+@import "@acko/css/progress.css";
+@import "@acko/css/radio.css";
+@import "@acko/css/scroll-area.css";
+@import "@acko/css/separator.css";
+@import "@acko/css/skeleton.css";
+@import "@acko/css/slider.css";
+@import "@acko/css/surface.css";
+@import "@acko/css/switch.css";
+@import "@acko/css/text-input.css";
+@import "@acko/css/textarea.css";
+@import "@acko/css/toggle.css";
+@import "@acko/css/typography.css";
+@import "@acko/css/table.css";
+
+/* Compatibility shim: some @acko/css 4.0.3 stylesheets still reference tokens
+   that @acko/tokens 4.0.3 doesn't define. Without these, Surface backgrounds,
+   Typography's brand/error/success/invert colours, Dialog and Skeleton don't
+   render properly. Mappings follow the official v2 token migration guide where
+   it has one. Remove once @acko/css is fixed.
+   Don't use these old names in your own code; use the new ones. */
+:root,
+[data-theme="light"],
+[data-theme="dark"],
+[data-brand] {
+  --surfaceBasePrimary: var(--surfacePagePrimary);
+  --surfaceBaseSecondary: var(--surfacePageSecondary);
+  --surfaceInverted: var(--surfacePageInverse);
+  --surfaceBrand: var(--surfacePageBrand);
+  --textBrand: var(--textBrandDefault);
+  --textInvert: var(--textInverse);
+  --statusErrorText: var(--textStatusError);
+  --statusSuccessText: var(--textStatusSuccess);
+  --statusErrorBase: var(--surfaceStatusError);
+  --statusSuccessBase: var(--surfaceStatusSuccess);
+  --brandPrimary: var(--brandSelectionDefault);
+  --brandHighlight: var(--brandPrimary400);
+
+  /* Dialog and Skeleton use pre-v2 names that no tokens version defines;
+     mapped by role. */
+  --colorSurfaceOverlay: var(--surfaceOverlayDefault);
+  --colorSurfaceRaised: var(--surfaceCardDefault);
+  --colorSurfaceRaisedHover: var(--surfaceCardHover);
+  --colorTextDefault: var(--textPrimary);
+  --colorTextSecondary: var(--textSecondary);
+  --colorBorderSubtle: var(--borderDefaultSubtle);
+  --colorDisabledBg: var(--surfaceControlDisabled);
+  --colorSurface: var(--surfaceCardDefault);
+  --colorOnPrimary: var(--textBrandOnBrand);
+  --shadowLg: var(--shadowL);
+  --shadowFocusRing: 0 0 0 2px var(--borderFocus);
+}
+
+body {
+  margin: 0;
+  font-family: var(--brandTypefaceFont), system-ui, sans-serif;
+  background: var(--surfacePagePrimary);
+  color: var(--textPrimary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── LEGACY NAMES still used by six package stylesheets ──────────────────────
+   dialog.css, toggle.css, label.css, form.css, input-group.css and scroll-area.css
+   in @acko/css 4.0.4 still read token names that @acko/tokens 4.0.3 no longer defines.
+   Until the packages are fixed, point those old names at today's tokens so the
+   components render. Do not use these names in new code. ─────────────────────── */
+:root,
+[data-theme="light"],
+[data-theme="dark"] {
+  --colorBorder: var(--borderDefaultMedium);
+  --colorBtnDisabledBg: var(--surfaceControlDisabled);
+  --colorBtnDisabledText: var(--textDisabled);
+  --colorError: var(--surfaceStatusError);
+  --colorErrorBorder: var(--borderStatusError);
+  --colorErrorGradientFrom: var(--surfaceStatusErrorGradientFrom);
+  --colorErrorGradientTo: var(--surfaceStatusErrorGradientTo);
+  --colorErrorSubtle: var(--surfaceStatusErrorSubtle);
+  --colorErrorText: var(--textStatusError);
+  --colorInputBg: var(--surfaceInputDefault);
+  --colorInputBorder: var(--borderControlDefault);
+  --colorInputDisabledBg: var(--surfaceControlDisabled);
+  --colorInputDisabledBorder: var(--borderDefaultDisabled);
+  --colorInputFocusBorder: var(--borderBrandDefault);
+  --colorInputFocusRing: var(--borderFocus);
+  --colorInputHoverBorder: var(--borderDefaultHighlight);
+  --colorPrimary: var(--surfaceActionDefault);
+  --colorPrimaryHover: var(--surfaceActionHover);
+  --colorPrimaryMuted: var(--surfaceBrandLight);
+  --colorSuccess: var(--surfaceStatusSuccess);
+  --colorSuccessSubtle: var(--surfaceStatusSuccessSubtle);
+  --colorSuccessText: var(--textStatusSuccess);
+  --colorToggleActiveBg: var(--surfaceBrandSubtle);
+  --colorToggleActiveText: var(--textBrandDefault);
+  --colorToggleBg: var(--surfaceCardDefault);
+  --colorToggleBgHover: var(--surfaceCardHover);
+  --colorToggleText: var(--textSecondary);
+  --easeInOutCubic: var(--easingStandard);
+  --easeOutQuart: var(--easingDecelerate);
+  --fontBodyLgSize: var(--typefaceSizeLg);
+  --fontBodyLgLine: var(--typefaceLineHeightLg);
+  --fontBodyLgWeight: var(--typefaceWeightRegular);
+  --fontBodyLgSpacing: 0;
+  --fontBodyMdSize: var(--typefaceSizeBase);
+  --fontBodyMdLine: var(--typefaceLineHeightBase);
+  --fontBodyMdWeight: var(--typefaceWeightRegular);
+  --fontBodySmSize: var(--typefaceSizeSm);
+  --fontBodySmLine: var(--typefaceLineHeightXs);
+  --fontBodySmWeight: var(--typefaceWeightRegular);
+  --fontBodySmSpacing: 0;
+  --fontHeadingSmWeight: var(--typefaceWeightSemibold);
+  --fontLabelLgSize: var(--typefaceSizeSm);
+  --fontLabelLgLine: var(--typefaceLineHeightXs);
+  --fontLabelLgWeight: var(--typefaceWeightMedium);
+  --fontLabelLgSpacing: 0;
+  --fontLabelMdSize: var(--typefaceSizeXs);
+  --fontLabelMdLine: var(--typefaceLineHeight3xs);
+  --fontLabelMdWeight: var(--typefaceWeightMedium);
+}
+
+/* ── FONT FALLBACK ────────────────────────────────────────────────────────────
+   Package stylesheets set font-family from this token alone. While the web font is
+   still loading, a single-name stack falls back to the browser default (a serif).
+   Same typeface first; system sans-serif only until it arrives. ───────────────── */
+:root {
+  --brandTypefaceFont: "Euclid Circular B", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* ── BUTTONS AS THEY ARE IN FIGMA TODAY (this site only) ──────────────────────
+   Read from the Button set in the Umbrella DS 2.0 Figma file on 11 Dec 2026.
+   Figma has moved on from @acko/tokens 4.0.3 for two types:
+   Primary    fill #491ba5, hover #40198f, pressed #371678 (the package still ships #2d1362).
+   Secondary  no fill, a #491ba5 outline and label, hover #f8f5ff, pressed #f2ebff
+              (the package still ships a lavender fill with a pale outline).
+   Only these button tokens are re-pointed, and only at Umbrella's own ramp, so no new
+   colour is introduced. Dark follows Figma's dark values.
+   To go back to the package's values, delete this block. ─────────────────────── */
+:root,
+[data-theme="light"] {
+  --buttonFillPrimaryDefault: var(--brandPrimary800);
+  --buttonFillPrimaryHover: var(--brandPrimary850);
+  --buttonFillPrimaryActive: var(--brandPrimary900);
+  --buttonFillSecondaryDefault: var(--surfaceCardGhost);
+  --buttonFillSecondaryHover: var(--brandPrimary50);
+  --buttonFillSecondaryActive: var(--brandPrimary100);
+  --buttonFillSecondaryText: var(--brandPrimary800);
+  --buttonBorderSecondaryDefault: var(--brandPrimary800);
+}
+
+[data-theme="dark"] {
+  --buttonFillPrimaryDefault: var(--brandPrimary700);
+  --buttonFillPrimaryHover: var(--brandPrimary800);
+  --buttonFillPrimaryActive: var(--brandPrimary850);
+  --buttonFillSecondaryDefault: var(--surfaceCardGhost);
+  --buttonFillSecondaryHover: var(--brandAlphaLight);
+  --buttonFillSecondaryActive: var(--brandAlphaBold);
+  --buttonFillSecondaryText: var(--brandPrimary200);
+  --buttonBorderSecondaryDefault: var(--brandAlphaStrong);
+}
+
+/* ── DARK THEME, INTERIM (this site only) ─────────────────────────────────────
+   In dark, these eleven Umbrella component tokens resolve to values that make the part
+   vanish against its surface: 5% and 10% white outlines on near-black, a switch track
+   and a progress track the same colour as the card under them, breadcrumb text at
+   about 3:1. Both reviewers marked it a blocker. Until the token values are fixed in
+   Umbrella, this site points them at other Umbrella tokens, in dark only. No new colour
+   is introduced. Each affected component page says so under "Tokens it uses"; the list
+   there comes from DARK_INTERIM in src/lib/site.ts, so keep the two in step.
+   To go back to Umbrella's shipped values, delete this block. ─────────────────── */
+[data-theme="dark"] {
+  --radioBorder: var(--borderControlDefault);
+  --checkboxBorder: var(--borderControlDefault);
+  --inputFieldBorder: var(--borderControlDefault);
+  --textareaBorder: var(--borderControlDefault);
+  --chipSelectorBorder: var(--borderControlDefault);
+  --toggleFill: var(--borderControlDefault);
+  --breadcrumbText: var(--textSecondary);
+  --otpBorder: var(--borderControlDefault);
+  --progressTrack: var(--borderDefaultStrong);
+  --avatarProgressTrack: var(--borderDefaultStrong);
+  --separatorLine: var(--borderDefaultMedium);
+}

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" fill="none">
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#9d174d" flood-opacity="0.16"/>
+    </filter>
+    <clipPath id="picture">
+      <rect x="134" y="76" width="212" height="136" rx="12"/>
+    </clipPath>
+  </defs>
+
+  <!-- A second picture behind, for depth -->
+  <rect x="126" y="56" width="236" height="196" rx="20" fill="#f9abd4" transform="rotate(-7 244 154)"/>
+
+  <!-- The picture -->
+  <g filter="url(#shadow)">
+    <rect x="118" y="60" width="244" height="204" rx="20" fill="#ffffff"/>
+  </g>
+  <g clip-path="url(#picture)">
+    <rect x="134" y="76" width="212" height="136" fill="#fce8f4"/>
+    <circle cx="296" cy="116" r="20" fill="#ffb56b"/>
+    <path d="M118 220l80-96 80 96z" fill="#7f5dee"/>
+    <path d="M214 220l72-70 72 70z" fill="#f472b6"/>
+  </g>
+  <rect x="134" y="228" width="104" height="10" rx="5" fill="#fbcfe8"/>
+  <rect x="134" y="244" width="64" height="8" rx="4" fill="#fce8f4"/>
+  <circle cx="336" cy="238" r="10" fill="#db2777"/>
+
+  <!-- Sparkles: made with AI -->
+  <path d="M392 38Q392 68 422 68Q392 68 392 98Q392 68 362 68Q392 68 392 38z" fill="#db2777"/>
+  <path d="M430 106Q430 118 442 118Q430 118 430 130Q430 118 418 118Q430 118 430 106z" fill="#f472b6"/>
+  <path d="M84 216Q84 230 98 230Q84 230 84 244Q84 230 70 230Q84 230 84 216z" fill="#987cf4"/>
+  <circle cx="76" cy="96" r="6" fill="#f9abd4"/>
+</svg>

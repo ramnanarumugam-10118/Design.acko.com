@@ -1,0 +1,2008 @@
+/* acko.design — app styles.
+   Every colour, space, radius, shadow and type value is an Umbrella token.
+   The only local constants are layout widths and the code font (Umbrella has no mono face). */
+
+:root {
+  --ad-side-w: 272px;
+  --ad-toc-w: 216px;
+  --ad-content-w: 1120px;
+  --ad-text-w: 720px;
+  --ad-hero-thumb-w: 320px;
+  --ad-hero-thumb-h: 176px;
+  --ad-video-thumb-w: 128px;
+  --ad-video-thumb-h: 72px;
+  --ad-auth-w: 440px;
+  --ad-phone-w: 375px;
+  --ad-controls-w: 288px;
+  --ad-answer-w: 400px;
+  --ad-search-w: 560px;
+  --ad-upload-h: 160px;
+  --ad-placeholder-h: 240px;
+  --ad-canvas-h: 208px;
+  --ad-stage-h: 320px;
+  --ad-acct-w: 264px;
+  --ad-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html {
+  scroll-padding-top: calc(var(--spacing64) + var(--spacing24));
+  /* No bounce past the top or bottom of the page: the header and the menu stay where they are. */
+  overscroll-behavior-y: none;
+}
+
+html.no-transitions *,
+html.no-transitions *::before,
+html.no-transitions *::after {
+  transition: none !important;
+}
+
+/* ── Basics ─────────────────────────────────────────────── */
+
+.ad-link {
+  color: var(--textLinkDefault);
+  text-decoration: none;
+  border-radius: var(--radiusSm);
+  cursor: pointer;
+}
+
+.ad-link:active {
+  color: var(--textLinkPressed);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ad-link:hover {
+    color: var(--textLinkHover);
+    text-decoration: underline;
+    text-underline-offset: var(--spacing4);
+  }
+}
+
+.ad-link:focus-visible,
+.ad-focus:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--borderFocus);
+}
+
+.ad-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing4);
+}
+
+.ad-muted {
+  color: var(--textSecondary);
+}
+
+.ad-prose {
+  max-width: var(--ad-text-w);
+}
+
+.ad-skip {
+  position: absolute;
+  left: var(--spacing16);
+  top: var(--spacing12);
+  z-index: var(--zTooltip);
+  transform: translateY(-300%);
+  padding: var(--spacing8) var(--spacing16);
+  border-radius: var(--radiusFull);
+  background: var(--surfaceCardDefault);
+  color: var(--textPrimary);
+  box-shadow: var(--elevationPopover);
+}
+
+.ad-skip:focus {
+  transform: none;
+}
+
+.ad-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing8);
+  max-width: var(--ad-text-w);
+  color: var(--textPrimary);
+}
+
+.ad-list > li {
+  position: relative;
+  padding-left: var(--spacing20);
+}
+
+.ad-list > li::before {
+  content: "";
+  position: absolute;
+  left: var(--spacing2);
+  top: 0.6em;
+  width: var(--spacing6);
+  height: var(--spacing6);
+  border-radius: var(--radiusFull);
+  background: var(--iconBrand);
+}
+
+.ad-code-inline {
+  font-family: var(--ad-mono);
+  padding: var(--spacing2) var(--spacing6);
+  border-radius: var(--radiusMd);
+  background: var(--surfaceCardSubtle);
+  border: var(--borderHairline) solid var(--borderDefaultSoft);
+  color: var(--textPrimary);
+  white-space: nowrap;
+}
+
+/* ── Shell ──────────────────────────────────────────────── */
+
+.ad-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--zSticky);
+  height: var(--spacing64);
+  display: grid;
+  grid-template-columns: 1fr minmax(0, var(--ad-search-w)) 1fr;
+  align-items: center;
+  gap: var(--spacing24);
+  padding: 0 var(--spacing24);
+  background: var(--surfacePagePrimary);
+  border-bottom: var(--borderHairline) solid var(--borderDefaultSoft);
+}
+
+.ad-brand {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing10);
+  padding: var(--spacing4);
+  border-radius: var(--radiusLg);
+  color: var(--textPrimary);
+  text-decoration: none;
+}
+
+.ad-brand img {
+  display: block;
+  height: var(--spacing24);
+  width: auto;
+}
+
+.ad-brand .ad-logo-dark,
+[data-theme="dark"] .ad-brand .ad-logo-light {
+  display: none;
+}
+
+[data-theme="dark"] .ad-brand .ad-logo-dark {
+  display: block;
+}
+
+.ad-brand-rule {
+  width: var(--borderHairline);
+  height: var(--spacing20);
+  background: var(--borderDefaultStrong);
+}
+
+.ad-header-end {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing12);
+}
+
+.ad-anchor {
+  position: relative;
+}
+
+.ad-pop {
+  position: absolute;
+  z-index: var(--zDropdown);
+  top: calc(100% + var(--spacing8));
+  padding: var(--spacing8);
+  background: var(--surfaceCardDefault);
+  border: var(--borderHairline) solid var(--borderDefaultSoft);
+  border-radius: var(--radius3xl);
+  box-shadow: var(--elevationPopover);
+  animation: ad-pop-in var(--durationSlow) var(--easingDecelerate) both;
+}
+
+@keyframes ad-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--spacing8) * -1));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.ad-opt {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing2);
+  width: 100%;
+  padding: var(--spacing8) var(--spacing12);
+  border: 0;
+  border-radius: var(--radius2xl);
+  background: transparent;
+  color: var(--textPrimary);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ad-opt[data-active="true"] {
+  background: var(--surfaceBrandSubtle);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ad-opt:hover {
+    background: var(--dropdownOptionHover);
+  }
+}
+
+.ad-opt:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--borderFocus);
+}
+
+.ad-pop-label {
+  padding: var(--spacing8) var(--spacing12) var(--spacing4);
+  color: var(--textSecondary);
+}
+
+/* Search results: each kind (Actions, Components, Guidelines) is a block of its own,
+   with air and a line after it, so the kinds can be told apart at a glance. */
+.ad-pop-group {
+  margin-bottom: var(--spacing12);
+  padding-bottom: var(--spacing12);
+  border-bottom: var(--borderHairline) solid var(--borderDefaultSoft);
+}
+
+.ad-pop-group > .ad-pop-label {
+  padding: var(--spacing8) var(--spacing12);
+}
+
+.ad-pop-hint {
+  padding: var(--spacing12) var(--spacing12) var(--spacing4);
+  color: var(--textSecondary);
+}
+
+.ad-avatar-btn {
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radiusFull);
+  background: transparent;
+  cursor: pointer;
+}
+
+.ad-avatar-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--borderFocus);
+}
+
+.ad-side {
+  position: fixed;
+  top: var(--spacing64);
+  bottom: 0;
+  left: 0;
+  width: var(--ad-side-w);
+  display: flex;
+  flex-direction: column;
+  background: var(--surfacePagePrimary);
+  border-right: var(--borderHairline) solid var(--borderDefaultSoft);
+}
+
+.ad-side-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--spacing16) var(--spacing12) var(--spacing24);
+}
+
+.ad-side-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing8);
+  padding: var(--spacing12) var(--spacing16);
+  border-top: var(--borderHairline) solid var(--borderDefaultSoft);
+}
+
+.ad-nav {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing2);
+}
+
+.ad-nav-label {
+  padding: var(--spacing20) var(--spacing12) var(--spacing6);
+  color: var(--textSecondary);
+}
+
+.ad-nav a {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing10);
+  min-height: var(--spacing40);
+  padding: var(--spacing8) var(--spacing12);
+  border-radius: var(--radius2xl);
+  color: var(--textSecondary);
+  text-decoration: none;
+  transition:
+    background-color var(--durationBase) var(--easingStandard),
+    color var(--durationBase) var(--easingStandard);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ad-nav a:hover {
+    background: var(--surfaceCardMuted);
+    color: var(--textPrimary);
+  }
+}
+
+.ad-nav a[data-open="true"] {
+  color: var(--textPrimary);
+}
+
+.ad-nav a[aria-current="page"] {
+  background: var(--surfaceBrandSubtle);
+  color: var(--textBrandDefault);
+}
+
+.ad-nav a:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--borderFocus);
+}
+
+.ad-nav .ad-nav {
+  margin: var(--spacing2) 0 var(--spacing6) var(--spacing20);
+  padding-left: var(--spacing8);
+  border-left: var(--borderHairline) solid var(--borderDefaultSoft);
+}
+
+.ad-nav .ad-nav a {
+  min-height: var(--spacing36);
+  padding: var(--spacing6) var(--spacing12);
+}
+
+.ad-nav-cat {
+  padding: var(--spacing12) var(--spacing12) var(--spacing4);
+  color: var(--textSecondary);
+}
+
+.ad-main {
+  margin-top: var(--spacing64);
+  margin-left: var(--ad-side-w);
+  min-height: calc(100vh - var(--spacing64));
+  display: flex;
+  flex-direction: column;
+}
+
+.ad-main:focus {
+  outline: none;
+}
+
+.ad-wrap {
+  width: 100%;
+  max-width: var(--ad-content-w);
+  margin: 0 auto;
+}
+
+/* The header and the body are one surface: no line between them. */
+.ad-hero {
+  padding: var(--spacing48) var(--spacing40) var(--spacing8);
+}
+
+.ad-body {
+  flex: 1;
+  padding: var(--spacing32) var(--spacing40) var(--spacing64);
+}
+
+.ad-with-toc {
+  display: block;
+}
+
+.ad-toc {
+  display: none;
+}
+
+@media (min-width: 1280px) {
+  .ad-with-toc {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--ad-toc-w);
+    gap: var(--spacing48);
+    align-items: start;
+  }
+
+  .ad-toc {
+    position: sticky;
+    top: calc(var(--spacing64) + var(--spacing32));
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing2);
+    padding-left: var(--spacing16);
+    border-left: var(--borderHairline) solid var(--borderDefaultSoft);
+  }
+}
+
+.ad-toc button {
+  padding: var(--spacing4) var(--spacing6);
+  margin-left: calc(var(--spacing6) * -1);
+  border: 0;
+  border-radius: var(--radiusMd);
+  background: transparent;
+  color: var(--textSecondary);
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--durationBase) var(--easingStandard);
+}
+
+.ad-toc button[data-level="3"] {
+  padding-left: var(--spacing18);
+}
+
+.ad-toc button[aria-current="true"] {
+  color: var(--textBrandDefault);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ad-toc button:hover {
+    color: var(--textPrimary);
+  }
+}
+
+.ad-toc button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--borderFocus);
+}
+
+.ad-section {
+  scroll-margin-top: calc(var(--spacing64) + var(--spacing24));
+}
+
+.ad-pagefoot {
+  padding: var(--spacing24) var(--spacing40) var(--spacing32);
+  border-top: var(--borderHairline) solid var(--borderDefaultSoft);
+}
+
+.ad-sitefoot {
+  padding: var(--spacing48) var(--spacing40) var(--spacing40);
+  border-top: var(--borderHairline) solid var(--borderDefaultSoft);
+  background: var(--surfacePageSecondary);
+}
+
+.ad-wordmark {
+  color: var(--textTertiary);
+  font-size: var(--typefaceSize11xl);
+  line-height: var(--typefaceLineHeight12xl);
+  font-weight: var(--typefaceWeightSemibold);
+  user-select: none;
+}
+
+/* Page enter: small rise + fade, eased out. */
+.ad-enter {
+  animation: ad-enter var(--durationSlow) var(--easingDecelerate) both;
+}
+
+@keyframes ad-enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--spacing12));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-enter,
+  .ad-pop,
+  .ad-toast {
+    animation-name: ad-fade;
+  }
+}
+
+@keyframes ad-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ── Cards and tiles ────────────────────────────────────── */
+
+/* A card that holds a form or a long answer: more air than the card's own 16 / 12. */
+.acko-card__body.ad-card-roomy {
+  gap: var(--spacing24);
+  padding: var(--spacing24);
+}
+
+.ad-linkcard {
+  transition: box-shadow var(--durationBase) var(--easingStandard);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ad-linkcard:hover {
+    box-shadow: var(--shadowM);
+  }
+}
+
+/* A card with no action line: the title is the link, and the link covers the whole card. */
+.ad-card-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ad-card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: var(--radius5xl);
+}
+
+.ad-card-link:focus-visible {
+  outline: none;
+}
+
+.ad-linkcard:has(.ad-card-link:focus-visible) {
+  box-shadow: 0 0 0 2px var(--dropdownFocusRing);
+}
+
+.ad-linkcard:has(.ad-card-link:active) {
+  background-color: var(--cardFillHover);
+}
+
+.ad-thumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing8);
+  height: 100%;
+  padding: var(--spacing16);
+  background: var(--surfacePageSecondary);
+  color: var(--textPrimary);
+  overflow: hidden;
+}
+
+/* The card package sets every child of its media frame to display:block; keep the thumbnail a flex box. */
+.acko-card__media-frame > .ad-thumb {
+  display: flex;
+}
+
+.ad-thumb-hero {
+  flex: none;
+  width: var(--ad-hero-thumb-w);
+  height: var(--ad-hero-thumb-h);
+  border: var(--borderHairline) solid var(--borderDefaultSoft);
+  border-radius: var(--radius5xl);
+}
+
+.ad-thumb-live {
+  pointer-events: none;
+  transform: scale(0.86);
+}
+
+/* Tall or wide previews shrink further, so nothing is cut off at the tile's edge. */
+.ad-thumb-live[data-fit="tall"] {
+  transform: scale(0.56);
+}
+
+.ad-thumb-live[data-fit="wide"] {
+  transform: scale(0.7);
+}
+
+.ad-icon-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--spacing40);
+  height: var(--spacing40);
+  flex: none;
+  border-radius: var(--radius2xl);
+  background: var(--surfaceBrandSubtle);
+  color: var(--iconBrand);
+}
+
+.ad-panel {
+  padding: var(--spacing16);
+  border: var(--borderHairline) solid var(--borderDefaultSoft);
+  border-radius: var(--radius3xl);
+  background: var(--surfaceCardDefault);
+}
+
+.ad-do,
+.ad-dont {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing8);
+  padding: var(--spacing16);
+  border: var(--borderHairline) solid var(--borderDefaultSoft);
+  border-radius: var(--radius3xl);
+  background: var(--surfaceCardDefault);
+}
+
+.ad-do {
+  border-color: var(--borderStatusSuccessSubtle);
+}
+
+.ad-dont {
+  border-color: var(--borderStatusErrorSubtle);
+}
+
+.ad-do-mark {
+  color: var(--textStatusSuccess);
+}
+
+.ad-dont-mark {
+  color: var(--textStatusError);
+}
+
+.ad-verdict {
+  padding: var(--spacing24);
+  border-radius: var(--radius5xl);
+  border: var(--borderHairline) solid var(--borderDefaultSoft);
+  background: var(--surfaceCardDefault);
+}
+
+.ad-verdict[data-state="ok"] {
+  background: var(--surfaceStatusSuccessSubtle);
+  border-color: var(--borderStatusSuccessSubtle);
+}
+
+.ad-verdict[data-state="review"],
+.ad-verdict[data-state="confirm"],
+.ad-verdict[data-state="todo"] {
+  background: var(--surfaceStatusInfoSubtle);
+  border-color: var(--borderStatusInfoSubtle);
+}
+
+.ad-verdict[data-state="stop"] {
+  background: var(--surfaceStatusErrorSubtle);
+  border-color: var(--borderStatusErrorSubtle);
+}
+
+.ad-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--spacing28);
+  height: var(--spacing28);
+  flex: none;
+  border-radius: var(--radiusFull);
+  background: var(--surfaceBrandSubtle);
+  color: var(--textBrandDefault);
+}
+
+.ad-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing16);
+  max-width: var(--ad-text-w);
+}
+
+.ad-steps > li {
+  display: flex;
+  gap: var(--spacing12);
+  align-items: flex-start;
+}
+
+.ad-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing8);
+}
+
+.ad-tree,
+.ad-tree ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ad-tree ul {
+  margin-left: var(--spacing10);
+  padding-left: var(--spacing16);
+  border-left: var(--borderHairline) solid var(--borderDefaultStrong);
+}
+
+.ad-tree li {
+  padding: var(--spacing4) 0;
+  color: var(--textPrimary);
+}
+
+.ad-tree del {
+  color: var(--textSecondary);
+}
+
+.ad-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing8);
+  min-height: var(--spacing96);
+  padding: var(--spacing16);
+  border: var(--borderHairline) dashed var(--borderControlDefault);
+  border-radius: var(--radius3xl);
+  background: var(--surfaceCardSubtle);
+  color: var(--textSecondary);
+  text-align: center;
+  cursor: pointer;
+}
+
+.ad-upload:focus-within {
+  box-shadow: 0 0 0 2px var(--borderFocus);
+}
+
+.ad-upload img {
+  max-width: 100%;
+  max-height: var(--ad-upload-h);
+  border-radius: var(--radius2xl);
+}
+
+.ad-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing8);
+  min-height: var(--ad-placeholder-h);
+  padding: var(--spacing32);
+  border: var(--borderHairline) dashed var(--borderControlDefault);
+  border-radius: var(--radius5xl);
+  background: var(--surfaceCardSubtle);
+  text-align: center;
+}
+
+/* ── Tabs (built here on Umbrella's tabs tokens) ────────── */
+
+.ad-tabs {
+  display: flex;
+  gap: var(--spacing4);
+  border-bottom: var(--borderHairline) solid var(--tabsBarBorder);
+}
+
+.ad-tab {
+  position: relative;
+  margin-bottom: calc(var(--borderHairline) * -1);
+  padding: var(--spacing10) var(--spacing12);
+  border: 0;
+  border-radius: var(--radiusLg) var(--radiusLg) 0 0;
+  background: transparent;
+  color: var(--tabsItemText);
+  cursor: pointer;
+  transition: color var(--durationBase) var(--easingStandard);
+}
+
+.ad-tab::after {
+  content: "";
+  position: absolute;
+  left: var(--spacing12);
+  right: var(--spacing12);
+  bottom: 0;
+  height: var(--borderControl);
+  border-radius: var(--radiusFull);
+  background: var(--tabsIndicator);
+  opacity: 0;
+  transition: opacity var(--durationBase) var(--easingStandard);
+}
+
+.ad-tab[aria-selected="true"] {
+  color: var(--tabsItemTextSelected);
+}
+
+.ad-tab[aria-selected="true"]::after {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ad-tab:hover {
+    color: var(--tabsItemTextHover);
+  }
+}
+
+.ad-tab:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--tabsFocusRing);
+}
+
+.ad-subbar {
+  position: sticky;
+  top: var(--spacing64);
+  /* One step under the header, so the header's own menus open over this bar. Umbrella has no token between --zDropdown and --zSticky. */
+  z-index: calc(var(--zSticky) - 1);
+  padding: 0 var(--spacing40);
+  background: var(--surfacePagePrimary);
+  border-bottom: var(--borderHairline) solid var(--borderDefaultSoft);
+}
+
+.ad-subbar .ad-tabs {
+  border-bottom: 0;
+}
+
+.ad-hero + .ad-subbar {
+  margin-top: var(--spacing16);
+}
+
+/* ── Toast (built here) ─────────────────────────────────── */
+
+.ad-toasts {
+  position: fixed;
+  left: calc(50% + var(--ad-side-w) / 2);
+  bottom: var(--spacing32);
+  z-index: var(--zToast);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing8);
+  pointer-events: none;
+}
+
+.ad-toast {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing8);
+  padding: var(--spacing10) var(--spacing16);
+  border-radius: var(--radiusFull);
+  background: var(--tooltipBg);
+  color: var(--tooltipText);
+  box-shadow: var(--elevationModal);
+  animation: ad-toast-in var(--durationSlow) var(--easingDecelerate) both;
+}
+
+@keyframes ad-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--spacing12));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ── Docs: code, preview frames, tokens ─────────────────── */
+
+.ad-frame {
+  border: var(--borderHairline) solid var(--borderDefaultSoft);
+  border-radius: var(--radius5xl);
+  background: var(--surfaceCardDefault);
+}
+
+.ad-frame > :first-child {
+  border-top-left-radius: calc(var(--radius5xl) - var(--borderHairline));
+  border-top-right-radius: calc(var(--radius5xl) - var(--borderHairline));
+}
+
+.ad-frame > :last-child {
+  border-bottom-left-radius: calc(var(--radius5xl) - var(--borderHairline));
+  border-bottom-right-radius: calc(var(--radius5xl) - var(--borderHairline));
+}
+
+.ad-canvas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing16);
+  min-height: var(--ad-canvas-h);
+  padding: var(--spacing32);
+  background-color: var(--surfacePagePrimary);
+  background-image: radial-gradient(var(--borderDefaultStrong) var(--borderHairline), transparent var(--borderHairline));
+  background-size: var(--spacing16) var(--spacing16);
+  color: var(--textPrimary);
+}
+
+.ad-canvas[data-fill="true"] {
+  align-items: stretch;
+  justify-content: stretch;
+}
+
+.ad-canvas[data-fill="true"] > * {
+  flex: 1;
+  min-width: 0;
+}
+
+.ad-play {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--ad-controls-w);
+}
+
+.ad-play > .ad-canvas {
+  min-height: var(--ad-stage-h);
+  border-top-right-radius: 0;
+}
+
+.ad-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing20);
+  padding: var(--spacing20);
+  border-left: var(--borderHairline) solid var(--borderDefaultSoft);
+}
+
+.ad-frame-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing4);
+  padding: var(--spacing8) var(--spacing12);
+  border-top: var(--borderHairline) solid var(--borderDefaultSoft);
+}
+
+.ad-codewrap {
+  position: relative;
+  border-top: var(--borderHairline) solid var(--borderDefaultSoft);
+  background: var(--surfaceCardSubtle);
+}
+
+.ad-codewrap[data-solo="true"] {
+  border: var(--borderHairline) solid var(--borderDefaultSoft);
+  border-radius: var(--radius3xl);
+}
+
+.ad-code {
+  margin: 0;
+  padding: var(--spacing16) var(--spacing20);
+  padding-right: var(--spacing96);
+  overflow-x: auto;
+  font-family: var(--ad-mono);
+  font-size: var(--typefaceSizeSm);
+  line-height: var(--typefaceLineHeightSm);
+  color: var(--textPrimary);
+  white-space: pre;
+  tab-size: 2;
+  border-radius: inherit;
+}
+
+.ad-code:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--borderFocus);
+}
+
+.ad-code .t-tag {
+  color: var(--textAccentPurple);
+}
+
+.ad-code .t-str {
+  color: var(--textAccentPink);
+}
+
+.ad-code .t-key {
+  color: var(--textAccentBlue);
+}
+
+.ad-code .t-com {
+  color: var(--textSecondary);
+}
+
+.ad-code-copy {
+  position: absolute;
+  top: var(--spacing8);
+  right: var(--spacing8);
+}
+
+.ad-swatch {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0;
+  border: var(--borderHairline) solid var(--borderDefaultSoft);
+  border-radius: var(--radius3xl);
+  background: var(--surfaceCardDefault);
+  color: var(--textPrimary);
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition: box-shadow var(--durationBase) var(--easingStandard);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ad-swatch:hover {
+    box-shadow: var(--shadowM);
+  }
+}
+
+.ad-swatch:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--borderFocus);
+}
+
+.ad-swatch-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: var(--spacing64);
+  border-bottom: var(--borderHairline) solid var(--borderDefaultSoft);
+}
+
+.ad-swatch-half {
+  display: flex;
+  align-items: flex-end;
+  padding: var(--spacing6) var(--spacing8);
+  background-color: var(--surfaceCardDefault);
+}
+
+.ad-swatch-half[data-theme="dark"] {
+  background-color: var(--surfacePagePrimary);
+}
+
+.ad-swatch-fill {
+  position: absolute;
+  inset: 0;
+}
+
+.ad-swatch-half {
+  position: relative;
+}
+
+.ad-swatch-tag {
+  position: relative;
+  padding: var(--spacing2) var(--spacing6);
+  border-radius: var(--radiusFull);
+  background: var(--surfaceCardDefault);
+  color: var(--textSecondary);
+  font-family: var(--ad-mono);
+  font-size: var(--typefaceSize2xs);
+  line-height: var(--typefaceLineHeight4xs);
+  border: var(--borderHairline) solid var(--borderDefaultSoft);
+}
+
+.ad-swatch-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing2);
+  padding: var(--spacing12);
+}
+
+.ad-token-name {
+  font-family: var(--ad-mono);
+  font-size: var(--typefaceSizeSm);
+  line-height: var(--typefaceLineHeightXs);
+  color: var(--textPrimary);
+  overflow-wrap: anywhere;
+}
+
+.ad-row {
+  display: grid;
+  align-items: center;
+  gap: var(--spacing16);
+  width: 100%;
+  padding: var(--spacing10) var(--spacing16);
+  border: 0;
+  border-bottom: var(--borderHairline) solid var(--borderDefaultSoft);
+  background: transparent;
+  color: var(--textPrimary);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ad-row:last-child {
+  border-bottom: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ad-row:hover {
+    background: var(--surfaceCardMuted);
+  }
+}
+
+.ad-row:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--borderFocus);
+}
+
+.ad-dot {
+  width: var(--spacing24);
+  height: var(--spacing24);
+  flex: none;
+  border-radius: var(--radiusLg);
+  border: var(--borderHairline) solid var(--borderDefaultStrong);
+}
+
+.ad-bar {
+  height: var(--spacing16);
+  min-width: var(--borderHairline);
+  border-radius: var(--radiusSm);
+  background: var(--surfaceBrandStrong);
+}
+
+.ad-radius-tile {
+  width: var(--spacing80);
+  height: var(--spacing80);
+  background: var(--surfaceBrandSubtle);
+  border: var(--borderControl) solid var(--borderBrandDefault);
+}
+
+.ad-shadow-tile {
+  width: 100%;
+  height: var(--spacing96);
+  border-radius: var(--radius3xl);
+  background: var(--surfaceCardDefault);
+}
+
+.ad-icon-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing8);
+  padding: var(--spacing16) var(--spacing8) var(--spacing12);
+  border: var(--borderHairline) solid var(--borderDefaultSoft);
+  border-radius: var(--radius3xl);
+  background: var(--surfaceCardDefault);
+  color: var(--textPrimary);
+  cursor: pointer;
+  min-width: 0;
+  transition: border-color var(--durationBase) var(--easingStandard);
+}
+
+.ad-icon-cell span:last-child {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: center;
+  color: var(--textSecondary);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ad-icon-cell:hover {
+    border-color: var(--borderBrandDefault);
+  }
+}
+
+.ad-icon-cell:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--borderFocus);
+}
+
+.ad-track {
+  position: relative;
+  height: var(--spacing12);
+  border-radius: var(--radiusFull);
+  background: var(--surfaceCardSubtle);
+}
+
+.ad-runner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--spacing12);
+  height: var(--spacing12);
+  border-radius: var(--radiusFull);
+  background: var(--surfaceBrandStrong);
+}
+
+.ad-runner-rail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: var(--spacing12);
+  transition-property: transform;
+}
+
+.ad-motion-row[data-play="true"] .ad-runner-rail {
+  transform: translateX(100%);
+}
+
+.ad-type-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing8);
+  width: 100%;
+  padding: var(--spacing16);
+  border: var(--borderHairline) solid var(--borderDefaultSoft);
+  border-radius: var(--radius3xl);
+  background: var(--surfaceCardDefault);
+  color: var(--textPrimary);
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.ad-type-row:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--borderFocus);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ad-type-row:hover {
+    border-color: var(--borderBrandDefault);
+  }
+}
+
+.ad-focus-demo {
+  width: var(--spacing96);
+  height: var(--spacing40);
+  border-radius: var(--radiusFull);
+  background: var(--surfaceActionDefault);
+  box-shadow: 0 0 0 2px var(--borderFocus);
+}
+
+/* ── Picture tiles on cards ─────────────────────────────── */
+
+.ad-art {
+  flex: 1;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surfaceAccentPurpleSubtle);
+  color: var(--textAccentPurple);
+}
+
+.ad-art[data-tone="blue"] {
+  background: var(--surfaceAccentBlueSubtle);
+  color: var(--textAccentBlue);
+}
+
+.ad-art[data-tone="green"] {
+  background: var(--surfaceAccentGreenSubtle);
+  color: var(--textAccentGreen);
+}
+
+.ad-art[data-tone="orange"] {
+  background: var(--surfaceAccentOrangeSubtle);
+  color: var(--textAccentOrange);
+}
+
+.ad-art[data-tone="pink"] {
+  background: var(--surfaceAccentPinkSubtle);
+  color: var(--textAccentPink);
+}
+
+/* A drawing fills the picture area; the tinted ground shows through around it. */
+.ad-art:has(> .ad-art-img) {
+  position: relative;
+}
+
+.ad-art-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ad-art-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--spacing64);
+  height: var(--spacing64);
+  border-radius: var(--radius4xl);
+  background: var(--surfaceCardDefault);
+  box-shadow: var(--shadowXs);
+}
+
+/* Small previews on the Foundations cards */
+
+.ad-pv-bar {
+  width: var(--spacing24);
+  height: var(--spacing80);
+  border-radius: var(--radiusFull);
+}
+
+.ad-pv-box {
+  display: block;
+  border-radius: var(--radiusSm);
+  background: var(--surfaceBrandStrong);
+}
+
+.ad-pv-shape {
+  width: var(--spacing48);
+  height: var(--spacing48);
+  background: var(--surfaceBrandSubtle);
+  border: var(--borderControl) solid var(--borderBrandDefault);
+}
+
+.ad-pv-card {
+  width: var(--spacing64);
+  height: var(--spacing64);
+  border-radius: var(--radius2xl);
+  background: var(--surfaceCardDefault);
+}
+
+.ad-pv-icons {
+  color: var(--iconBrand);
+}
+
+/* ── Foundations: palette, shadows ──────────────────────── */
+
+.ad-ramp {
+  flex: 1;
+  min-width: 0;
+  height: var(--spacing40);
+  padding: 0;
+  border: var(--borderHairline) solid var(--borderDefaultSoft);
+  border-radius: var(--radiusLg);
+  cursor: pointer;
+}
+
+.ad-shadow-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--spacing24);
+  padding: var(--spacing32);
+  border: var(--borderHairline) solid var(--borderDefaultSoft);
+  border-radius: var(--radius5xl);
+  background: var(--surfacePageSecondary);
+}
+
+.ad-shadow-cell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing12);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius3xl);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ad-shadow-tile[data-inner="true"] {
+  background: var(--surfaceCardSubtle);
+}
+
+.ad-chipbtn {
+  cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ad-chipbtn:hover {
+    border-color: var(--borderBrandDefault);
+  }
+}
+
+/* Example shown at phone width */
+
+.ad-phone {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing16);
+  width: var(--ad-phone-w);
+  max-width: 100%;
+  min-height: var(--spacing96);
+  padding: var(--spacing16);
+  border: var(--borderHairline) dashed var(--borderControlDefault);
+  border-radius: var(--radius3xl);
+  background: var(--surfacePagePrimary);
+}
+
+.ad-phone[data-fill="true"] {
+  align-items: stretch;
+}
+
+.ad-phone[data-fill="true"] > * {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ── Header pop-ups ─────────────────────────────────────── */
+
+.ad-search {
+  position: relative;
+  width: 100%;
+}
+
+.ad-search-pop {
+  left: 0;
+  right: 0;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.ad-acct-pop {
+  right: 0;
+  min-width: var(--ad-acct-w);
+}
+
+/* ── Talk to design ─────────────────────────────────────── */
+
+.ad-msgs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing12);
+}
+
+.ad-msg {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing8);
+  align-self: flex-start;
+  max-width: 92%;
+  padding: var(--spacing12) var(--spacing16);
+  border-radius: var(--radius3xl);
+  border-bottom-left-radius: var(--radiusSm);
+  background: var(--surfaceCardSubtle);
+  color: var(--textPrimary);
+}
+
+.ad-msg[data-me="true"] {
+  align-self: flex-end;
+  border-bottom-left-radius: var(--radius3xl);
+  border-bottom-right-radius: var(--radiusSm);
+  background: var(--surfaceBrandSubtle);
+}
+
+/* ── Sign in and the two questions ──────────────────────── */
+
+.ad-auth {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing24);
+  padding: var(--spacing48) var(--spacing24);
+  background: var(--surfacePagePrimary);
+}
+
+.ad-auth-box {
+  width: 100%;
+  max-width: var(--ad-auth-w);
+}
+
+.ad-auth-box[data-wide="true"] {
+  max-width: calc(var(--ad-auth-w) + var(--spacing96) + var(--spacing64));
+}
+
+.ad-or {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing12);
+  color: var(--textSecondary);
+}
+
+.ad-or::before,
+.ad-or::after {
+  content: "";
+  flex: 1;
+  height: var(--borderHairline);
+  background: var(--borderDefaultSoft);
+}
+
+/* ── Home ───────────────────────────────────────────────── */
+
+.ad-foot-cols {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--spacing24);
+}
+
+.ad-foot-cols ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing8);
+}
+
+.ad-check-mark[data-state="ok"] {
+  color: var(--textStatusSuccess);
+}
+
+.ad-check-mark[data-state="bad"] {
+  color: var(--textStatusError);
+}
+
+.ad-check-mark[data-state="na"] {
+  color: var(--textSecondary);
+}
+
+/* check and rules (review fixes) */
+
+/* The answer scrolls to just under the fixed header. */
+.ad-verdict {
+  scroll-margin-top: calc(var(--spacing64) + var(--spacing24));
+}
+
+/* A drawing of an image and its safe area. Not to scale. */
+.ad-safe {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius2xl);
+  background: var(--surfaceBrandSubtle);
+}
+
+.ad-safe-zone {
+  position: absolute;
+  inset: 18% 14%;
+  border: var(--borderHairline) dashed var(--borderControlDefault);
+  border-radius: var(--radiusLg);
+}
+
+.ad-safe-line {
+  position: absolute;
+  left: 22%;
+  top: 38%;
+  width: 40%;
+  height: var(--spacing8);
+  border-radius: var(--radiusFull);
+  background: var(--textPrimary);
+}
+
+.ad-safe-line + .ad-safe-line {
+  top: 54%;
+  width: 26%;
+  background: var(--textSecondary);
+}
+
+.ad-safe[data-kind="dont"] .ad-safe-line {
+  left: 66%;
+  width: 46%;
+}
+
+.ad-safe[data-kind="dont"] .ad-safe-line + .ad-safe-line {
+  left: 74%;
+  width: 40%;
+}
+
+/* A question in the check, with the help line that belongs to it. */
+.ad-ask {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing6);
+  width: 100%;
+}
+
+/* Three levels of type in the form, each a step down in size:
+   section title 20px semibold (heading-lg), question 16px medium (label-lg-medium),
+   options 14px regular (the small radio). A question is a full sentence, so it is medium
+   and not semibold: a column of bold sentences reads as a wall. */
+.ad-ask .acko-radio-group {
+  gap: var(--spacing10);
+}
+
+.ad-ask .acko-radio-group-label {
+  max-width: 72ch;
+  font-size: var(--typefaceSizeBase);
+  line-height: var(--typefaceLineHeightSm);
+  font-weight: var(--typefaceWeightMedium);
+  /* No single word left alone on the last line. */
+  text-wrap: pretty;
+}
+
+.ad-ask .acko-radio-label-text {
+  font-weight: var(--typefaceWeightRegular);
+}
+
+/* Options on one row sit further apart than a circle sits from its own label,
+   so each circle clearly belongs to the word after it. */
+.ad-ask .acko-radio-horizontal {
+  column-gap: var(--spacing24);
+  row-gap: var(--spacing8);
+}
+
+/* A new part of the form starts under a line. */
+.ad-ask-part {
+  padding-top: var(--spacing24);
+  border-top: var(--borderHairline) solid var(--borderDefaultSoft);
+}
+
+.ad-ask-hint {
+  max-width: 72ch;
+  color: var(--textSecondary);
+}
+
+.ad-fix-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing8);
+}
+
+.ad-ask-error {
+  color: var(--textStatusError);
+}
+
+/* Check if it can ship: the form, then the answer, then how it is worked out.
+   On a wide screen the answer sits beside the form and stays in view. */
+.ad-check {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing16);
+}
+
+@media (min-width: 1440px) {
+  .ad-check {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--ad-answer-w);
+    column-gap: var(--spacing32);
+    align-items: start;
+  }
+
+  .ad-check-form,
+  .ad-check-how {
+    grid-column: 1;
+  }
+
+  .ad-check-answer {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    position: sticky;
+    top: calc(var(--spacing64) + var(--spacing24));
+    max-height: calc(100vh - var(--spacing64) - var(--spacing48));
+    overflow-y: auto;
+  }
+}
+
+/* The answer's icon carries the answer's colour, so two answers never look alike. */
+.ad-verdict[data-state="ok"] h2 svg {
+  color: var(--textStatusSuccess);
+}
+
+.ad-verdict[data-state="review"] h2 svg,
+.ad-verdict[data-state="confirm"] h2 svg {
+  color: var(--textStatusInfo);
+}
+
+.ad-verdict[data-state="stop"] h2 svg {
+  color: var(--textStatusError);
+}
+
+.ad-verdict[data-state="stop"] {
+  border-color: var(--borderStatusError);
+}
+
+/* ── Foundations (review fixes) ─────────────────────────── */
+
+/* Column templates for the scale lists, built from spacing tokens. */
+.ad-cols-ramp {
+  grid-template-columns: var(--spacing96) minmax(0, 1fr);
+}
+
+.ad-cols-scale {
+  grid-template-columns: calc(var(--spacing80) * 2) var(--spacing64) minmax(0, 1fr);
+}
+
+.ad-cols-radius {
+  grid-template-columns: var(--spacing64) calc(var(--spacing80) * 2) var(--spacing96) minmax(0, 1fr);
+}
+
+.ad-cols-motion {
+  grid-template-columns: calc(var(--spacing96) * 2) minmax(0, 1fr) minmax(0, 1.4fr);
+}
+
+.ad-cols-token {
+  grid-template-columns: var(--spacing24) minmax(0, 1.1fr) minmax(0, 1.3fr) minmax(0, 0.7fr);
+}
+
+.ad-cols-type {
+  grid-template-columns: calc(var(--spacing80) * 3) minmax(0, 1fr);
+}
+
+/* One line of sample text per style: long samples are cut, not wrapped. */
+.ad-type-sample {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* One corner of a shape, so 40px, 48px and fully round can be told apart. */
+.ad-radius-tile {
+  width: var(--spacing64);
+  height: var(--spacing64);
+  border-width: var(--borderControl) 0 0 var(--borderControl);
+}
+
+/* A shape inside a shape: card radius 24, padding 16, inner radius 8. */
+.ad-nest {
+  flex: none;
+  width: calc(var(--spacing80) * 2);
+  padding: var(--spacing16);
+  border: var(--borderControl) solid var(--borderBrandDefault);
+  border-radius: var(--radius5xl);
+  background: var(--surfaceCardDefault);
+}
+
+.ad-nest-inner {
+  display: block;
+  height: var(--spacing80);
+  border-radius: var(--radiusLg);
+  background: var(--surfaceBrandSubtle);
+  border: var(--borderControl) solid var(--borderBrandDefault);
+}
+
+/* Landing previews */
+.ad-pv-card {
+  width: var(--spacing48);
+  height: var(--spacing48);
+}
+
+.ad-pv-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing16);
+  align-self: stretch;
+  flex: 1;
+  margin: calc(var(--spacing16) * -1);
+  background: var(--surfacePageSecondary);
+}
+
+.ad-pv-trail {
+  display: flex;
+  align-items: center;
+}
+
+.ad-pv-trail span {
+  width: var(--spacing12);
+  height: var(--spacing12);
+  border-radius: var(--radiusFull);
+  background: var(--surfaceBrandStrong);
+}
+
+.ad-pv-trail span:nth-child(1) {
+  opacity: var(--opacity24);
+}
+
+.ad-pv-trail span:nth-child(2) {
+  margin-left: var(--spacing24);
+  opacity: var(--opacity48);
+}
+
+.ad-pv-trail span:nth-child(3) {
+  margin-left: var(--spacing12);
+  opacity: var(--opacity72);
+}
+
+.ad-pv-trail span:nth-child(4) {
+  margin-left: var(--spacing4);
+}
+
+/* The pasted copy at phone width, under "Fits the smallest screen". */
+.ad-fit {
+  width: var(--ad-phone-w);
+  max-width: 100%;
+  padding: var(--spacing16);
+  border: var(--borderHairline) dashed var(--borderControlDefault);
+  border-radius: var(--radius3xl);
+  background: var(--surfacePagePrimary);
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+/* ── Shell and templates (review fixes) ─────────────────── */
+
+/* A page with a tab bar under the header: "On this page" and section jumps start below that bar. */
+@media (min-width: 1280px) {
+  .ad-main:has(.ad-subbar) .ad-toc {
+    top: calc(var(--spacing64) + var(--spacing40) + var(--spacing32));
+  }
+}
+
+.ad-main:has(.ad-subbar) .ad-section {
+  scroll-margin-top: calc(var(--spacing64) + var(--spacing40) + var(--spacing24));
+}
+
+/* The dot grid is a stage for small, centred things. Anything that stretches across the canvas
+   or carries running text sits on a plain surface, so no dots show through it. */
+.ad-canvas[data-fill="true"],
+.ad-canvas:has(.acko-table-wrapper, .acko-accordion, .ad-steps, .ad-tabs) {
+  background-image: none;
+}
+
+.ad-canvas .acko-table-wrapper {
+  background: var(--surfaceCardDefault);
+}
+
+/* The playground stage keeps its own height and stays in view while the settings beside it scroll. */
+.ad-play > .ad-canvas {
+  align-self: start;
+  position: sticky;
+  top: calc(var(--spacing64) + var(--spacing40) + var(--spacing16));
+}
+
+/* A coloured picture fills its card's picture area edge to edge; only live previews get the inset. */
+.ad-thumb:has(> .ad-art) {
+  padding: 0;
+}
+
+/* A card's status tag sits on its preview, so titles line up along a row whether or not a card has one. */
+.ad-thumb {
+  position: relative;
+}
+
+.ad-thumb-tag {
+  position: absolute;
+  top: var(--spacing12);
+  left: var(--spacing12);
+  display: inline-flex;
+  border-radius: var(--radiusFull);
+  background: var(--surfaceCardDefault);
+}
+
+/* The ground belongs to the playground row, not the stage: a short stage leaves no blank block
+   under it, and a square stage no longer paints over the card's rounded corners. */
+.ad-play {
+  background-color: var(--surfacePagePrimary);
+  background-image: radial-gradient(var(--borderDefaultStrong) var(--borderHairline), transparent var(--borderHairline));
+  background-size: var(--spacing16) var(--spacing16);
+}
+
+.ad-play:has(> .ad-canvas[data-fill="true"]),
+.ad-play:has(.acko-table-wrapper, .acko-accordion, .ad-steps, .ad-tabs) {
+  background-image: none;
+}
+
+.ad-play > .ad-canvas {
+  background: none;
+}
+
+.ad-controls {
+  background: var(--surfaceCardDefault);
+  border-top-right-radius: inherit;
+  border-bottom-right-radius: inherit;
+}
+
+/* The first tab's label and underline start on the page edge. */
+.ad-tabs > .ad-tab:first-child {
+  margin-left: calc(var(--spacing12) * -1);
+}
+
+/* The option the keyboard is on, in the header search. */
+.ad-opt[aria-selected="true"] {
+  background: var(--dropdownOptionHover);
+}
+
+/* Pressed states */
+.ad-nav a:active,
+.ad-row:active,
+.ad-opt:active,
+.ad-icon-cell:active,
+.ad-swatch:active,
+.ad-toc button:active {
+  background: var(--surfaceCardMuted);
+}
+
+/* Touch screens: rows are at least 44px tall. With a mouse the menu stays compact. */
+@media (pointer: coarse) {
+  .ad-nav a,
+  .ad-toc button {
+    min-height: var(--spacing44);
+  }
+}
+
+/* component docs (review fixes) */
+
+/* Prompts and instructions for AI tools: ordinary text that wraps, so no line is cut off at the right edge. */
+.ad-code[data-plain="true"] {
+  overflow-x: visible;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ── Home: the walkthrough video, a strip above the cards ── */
+
+.ad-video {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing8);
+}
+
+.ad-video-strip {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing16);
+  width: 100%;
+  padding: var(--spacing12) var(--spacing24) var(--spacing12) var(--spacing12);
+  border: var(--borderHairline) solid var(--borderDefaultSoft);
+  border-radius: var(--radius5xl);
+  background: var(--surfaceCardDefault);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--durationBase) var(--easingStandard);
+}
+
+.ad-video-strip:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--surfacePagePrimary),
+    0 0 0 4px var(--borderFocus);
+}
+
+.ad-video-thumb {
+  position: relative;
+  flex: none;
+  display: block;
+  width: var(--ad-video-thumb-w);
+  height: var(--ad-video-thumb-h);
+  /* The strip's radius less its padding, so the two corners stay parallel. */
+  border-radius: calc(var(--radius5xl) - var(--spacing12));
+  overflow: hidden;
+  background: var(--surfaceBrandStrong);
+}
+
+.ad-video-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The play button: a white disc with a triangle drawn in CSS (the icon set has no play icon). */
+.ad-video-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--spacing32);
+  height: var(--spacing32);
+  border-radius: var(--radiusFull);
+  background: var(--surfaceStaticWhiteFixed);
+  box-shadow: var(--shadowM);
+  transform: translate(-50%, -50%);
+  transition: transform var(--durationBase) var(--easingStandard);
+}
+
+.ad-video-play::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--spacing10);
+  height: var(--spacing12);
+  background: var(--buttonFillPrimaryDefault);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  /* A triangle's weight sits left of its box, so it is nudged right to look centred. */
+  transform: translate(-40%, -50%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ad-video-strip:hover {
+    border-color: var(--borderDefaultMedium);
+  }
+
+  .ad-video-strip:hover .ad-video-play {
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+}
+
+.ad-video-strip:active .ad-video-play {
+  transform: translate(-50%, -50%) scale(0.96);
+}
+
+/* ── Write copy and Create an image: the content tool takes the whole page ── */
+
+.ad-tool-page {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: var(--spacing24);
+  border: var(--borderHairline) dashed var(--borderControlDefault);
+  border-radius: var(--radius5xl);
+  background: var(--surfaceCardSubtle);
+  text-align: center;
+}
+
+/* ── Brand: under construction ──────────────────────────── */
+
+.ad-soon {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing8);
+  padding: var(--spacing64) var(--spacing40);
+  text-align: center;
+}

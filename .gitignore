@@ -1,0 +1,9 @@
+node_modules
+dist
+.env
+*.local
+
+# Review material, screenshots and scratch tools: kept on the machine, not in the repository
+_work
+.DS_Store
+*.tsbuildinfo

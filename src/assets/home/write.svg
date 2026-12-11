@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" fill="none">
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#2d1362" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <!-- A second sheet behind, for depth -->
+  <rect x="136" y="50" width="236" height="204" rx="20" fill="#d9cefd" transform="rotate(6 254 152)"/>
+
+  <!-- The message being written -->
+  <g filter="url(#shadow)">
+    <rect x="104" y="56" width="244" height="208" rx="20" fill="#ffffff"/>
+  </g>
+  <rect x="128" y="80" width="56" height="14" rx="7" fill="#ebe2fe"/>
+  <rect x="128" y="108" width="168" height="16" rx="8" fill="#2d1362"/>
+  <rect x="128" y="138" width="192" height="10" rx="5" fill="#d9cefd"/>
+  <rect x="128" y="158" width="144" height="10" rx="5" fill="#d9cefd"/>
+  <rect x="280" y="151" width="4" height="24" rx="2" fill="#6841e6"/>
+  <rect x="128" y="204" width="108" height="36" rx="18" fill="#491ba5"/>
+  <rect x="154" y="218" width="56" height="8" rx="4" fill="#ffffff"/>
+
+  <!-- Pencil -->
+  <g transform="translate(376 172) rotate(35)" filter="url(#shadow)">
+    <rect x="-15" y="-70" width="30" height="20" rx="8" fill="#f472b6"/>
+    <rect x="-15" y="-56" width="30" height="12" fill="#ebe2fe"/>
+    <rect x="-15" y="-44" width="30" height="84" fill="#7f5dee"/>
+    <rect x="-5" y="-44" width="10" height="84" fill="#987cf4"/>
+    <path d="M-15 40h30L0 72z" fill="#ffcb9e"/>
+    <path d="M-5.6 60h11.2L0 72z" fill="#2d1362"/>
+  </g>
+
+  <!-- Small accents -->
+  <path d="M74 84Q74 100 90 100Q74 100 74 116Q74 100 58 100Q74 100 74 84z" fill="#987cf4"/>
+  <circle cx="84" cy="230" r="6" fill="#bca8fa"/>
+  <circle cx="412" cy="262" r="5" fill="#f9abd4"/>
+</svg>

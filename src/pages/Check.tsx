@@ -177,7 +177,7 @@ export interface Result {
 
 /** Works out the answer. Pure: the same inputs always give the same answer.
     1. Anything that failed, or any "No", means not ready, with the fix.
-    2. Then any reason for a review, or any "Not sure", means needs a review, with a name.
+    2. Then any reason for a review, or any "Not sure", means needs a review, and says who by.
        Things left unanswered don't hold that answer back: the reviewer looks at them too.
     3. Otherwise it is ready to ship, once everything to look at has an answer. */
 export function evaluate(kind: Kind, answers: Answers, looks: Looks, text: string): Result {
@@ -614,7 +614,7 @@ function Checker({ kind }: { kind: Kind }) {
             />
             <AnswerTable kind={kind} />
             <Small>
-              These come from <A to={RULE_PAGE[kind].to}>{RULE_PAGE[kind].name}</A>. {who.named ? `${who.name} can change them.` : "They have no owner yet."} While they are a draft, “ships as it is” for something customers
+              These come from <A to={RULE_PAGE[kind].to}>{RULE_PAGE[kind].name}</A>. {who.named ? `They can be changed by ${who.name}.` : "They have no owner yet."} While they are a draft, “ships as it is” for something customers
               will see means ready once {who.name} confirms.
             </Small>
           </div>
@@ -636,7 +636,7 @@ export function Check({ kind: raw }: { kind?: string }) {
       lead={
         ver === "A"
           ? "For copy, images and screens: made here, by an agency, or with another AI tool. The table tells you whether it ships as it is or needs a review, and who reviews it."
-          : "For copy, images and screens: made here, by an agency, or with another AI tool. You get one of three answers: ready to ship, needs a review (with a name), or not ready (with the fix). While the rules are a draft, ready work that customers will see also needs the reviewer's yes."
+          : "For copy, images and screens: made here, by an agency, or with another AI tool. You get one of three answers: ready to ship, needs a review (and who by), or not ready (with the fix). While the rules are a draft, ready work that customers will see also needs the reviewer's yes."
       }
       owner={rule.owner}
       updated={rule.updated}

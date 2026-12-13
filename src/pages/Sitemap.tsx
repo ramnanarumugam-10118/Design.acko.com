@@ -188,7 +188,7 @@ export function Sitemap() {
     <Page
       title="Site map"
       lead="A prototype aid, not a page of the real site. It shows the menu from the handoff next to the one this site uses now. Struck-through items were dropped."
-      owner="Ramnan"
+      owner="Design system team"
       updated="11 Dec 2026"
     >
       <div className="grid grid-cols-2 gap-16">

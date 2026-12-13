@@ -61,9 +61,9 @@ export function teamModel(team: string): "Embedded" | "Consultant" | null {
 
 /** Who to ask, by subject. */
 export const PEOPLE = [
-  { name: "Atul", about: "copy", does: "Opens a Slack message to Atul." },
-  { name: "Fahiz", about: "images and brand", does: "Opens a Slack message to Fahiz." },
-  { name: "Ramnan", about: "design system and set-up", does: "Opens a Slack message to Ramnan." },
+  { name: "Content designers", about: "copy", does: "Opens a Slack message to a content designer." },
+  { name: "Visual designers", about: "images and brand", does: "Opens a Slack message to a visual designer." },
+  { name: "Design system team", about: "components and set-up", does: "Opens a Slack message to the design system team." },
   { name: "Design help channel", about: "screens and more", does: "Opens the design help channel in Slack." },
 ];
 

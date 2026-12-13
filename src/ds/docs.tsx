@@ -36,7 +36,7 @@ function ControlField({ control, value, onChange }: { control: Control; value: V
   if (control.kind === "text") {
     return <TextInput size="sm" label={control.label} value={String(value)} onChange={(e) => onChange(e.target.value)} />;
   }
-  return <Switch label={control.label} checked={value === true} onCheckedChange={(checked) => onChange(checked)} />;
+  return <Switch size="sm" label={control.label} checked={value === true} onCheckedChange={(checked) => onChange(checked)} />;
 }
 
 function initial(play: Playground): Values {
@@ -46,6 +46,12 @@ function initial(play: Playground): Values {
 /** `code` is false for a component that can't be installed yet: its code would not run anywhere else. */
 export function PlaygroundFrame({ play, name, code = true }: { play: Playground; name: string; code?: boolean }) {
   const [values, setValues] = useState<Values>(() => initial(play));
+  const field = (control: Control) => (
+    <ControlField key={control.id} control={control} value={values[control.id]} onChange={(v) => setValues((s) => ({ ...s, [control.id]: v }))} />
+  );
+  // Choices (rows of chips) take the wide column; text fields and switches take the narrow one.
+  const choices = play.controls.filter((c) => c.kind === "choice");
+  const rest = play.controls.filter((c) => c.kind !== "choice");
   return (
     <div className="ad-frame">
       <div className="ad-play">
@@ -53,17 +59,24 @@ export function PlaygroundFrame({ play, name, code = true }: { play: Playground;
           <Live render={() => play.render(values)} />
         </div>
         <div className="ad-controls">
-          <div className="flex items-center justify-between">
+          <div className="ad-controls-head">
             <Typography as="h3" textStyle="heading-sm">
-              Try it
+              Settings
             </Typography>
             <Button variant="ghost" size="xs" iconLeft={<Refresh />} onClick={() => setValues(initial(play))}>
               Reset
             </Button>
           </div>
-          {play.controls.map((control) => (
-            <ControlField key={control.id} control={control} value={values[control.id]} onChange={(v) => setValues((s) => ({ ...s, [control.id]: v }))} />
-          ))}
+          {choices.length > 0 && (
+            <div className="ad-controls-col" data-solo={rest.length === 0 || undefined}>
+              {choices.map(field)}
+            </div>
+          )}
+          {rest.length > 0 && (
+            <div className="ad-controls-col" data-solo={choices.length === 0 || undefined}>
+              {rest.map(field)}
+            </div>
+          )}
         </div>
       </div>
       {code && <CodeBlock code={play.code(values)} solo={false} copyLabel="Copy code" label={`Code for this ${name}`} />}

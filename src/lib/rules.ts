@@ -17,7 +17,7 @@ export const SUBJECTS: { id: Subject; label: string }[] = [
 export interface Reviewer {
   /** As it reads after "Needs a review by …". */
   name: string;
-  /** false = no person is named yet, so reviews go to the design help channel. */
+  /** false = no set reviewer yet, so reviews go to the design help channel. */
   named: boolean;
   /** The button that reaches them, and what the real one would do. */
   ask: string;
@@ -31,19 +31,19 @@ export interface Reviewer {
 
 export const REVIEWER: Record<Subject, Reviewer> = {
   copy: {
-    name: "Atul",
+    name: "a content designer",
     named: true,
-    ask: "Message Atul",
-    does: "Opens a Slack message to Atul.",
-    send: "Send Atul the copy, where it appears and a screenshot.",
+    ask: "Message a content designer",
+    does: "Opens a Slack message to a content designer.",
+    send: "Send the copy, where it appears and a screenshot.",
     turnaround: "usually 2 working days (not confirmed yet)",
   },
   image: {
-    name: "Fahiz",
+    name: "a visual designer",
     named: true,
-    ask: "Message Fahiz",
-    does: "Opens a Slack message to Fahiz.",
-    send: "Send Fahiz the image and where it will be used.",
+    ask: "Message a visual designer",
+    does: "Opens a Slack message to a visual designer.",
+    send: "Send the image and where it will be used.",
     turnaround: "usually 2 working days (not confirmed yet)",
   },
   screen: {
@@ -52,7 +52,7 @@ export const REVIEWER: Record<Subject, Reviewer> = {
     ask: "Ask design help",
     does: "Opens the design help channel in Slack.",
     send: "Post the screen in the design help channel and say what it is for.",
-    note: "No one person is named for screens yet, so reviews go to the design help channel.",
+    note: "Screens have no set reviewer yet, so reviews go to the design help channel.",
   },
 };
 
@@ -466,7 +466,7 @@ export const WORDS: { not: string; say: string; fix: string }[] = [
 /* ── Where each subject's rules live ──────────────────────── */
 
 export const RULE_PAGE: Record<Subject, { to: string; name: string; list: string; updated: string; owner: string | null; noun: string }> = {
-  copy: { to: "rule-copy", name: "Copy rules", list: "rule-copy/rc-list", updated: "2 Dec 2026", owner: "Atul", noun: "copy" },
-  image: { to: "rule-image", name: "Image rules", list: "rule-image/ri-list", updated: "28 Nov 2026", owner: "Fahiz", noun: "image" },
+  copy: { to: "rule-copy", name: "Copy rules", list: "rule-copy/rc-list", updated: "2 Dec 2026", owner: "Content design", noun: "copy" },
+  image: { to: "rule-image", name: "Image rules", list: "rule-image/ri-list", updated: "28 Nov 2026", owner: "Visual design", noun: "image" },
   screen: { to: "rule-ui", name: "UI rules", list: "rule-ui/ru-list", updated: "2 Dec 2026", owner: null, noun: "screen" },
 };

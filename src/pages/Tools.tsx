@@ -90,7 +90,7 @@ export function ToolStandIn() {
       title={name}
       lead={`${pixagen ? "ACKO's tool for making images" : "ACKO's tool for writing copy"}, on a screen of its own. ${template ? `Opened with the template: ${template}.` : "Opened without a template."}`}
       crumbs={[{ label: action.name, to: action.to }, { label: name }]}
-      owner={pixagen ? "Fahiz" : "Atul"}
+      owner={pixagen ? "Visual design" : "Content design"}
       updated="11 Dec 2026"
     >
       <div className="flex flex-col gap-16">

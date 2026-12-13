@@ -18,19 +18,16 @@ import { Onboarding, SignIn } from "./pages/SignIn";
 import { Sitemap } from "./pages/Sitemap";
 import { CreateImage, ToolStandIn, WriteCopy } from "./pages/Tools";
 import { ChatPanel, ProtoPanel } from "./shell/Panels";
-import { Header, SideNav, SiteFoot } from "./shell/Shell";
+import { Header, SideNav } from "./shell/Shell";
 import { Toaster } from "./ui/feedback";
 import { Page } from "./ui/page";
 
 function NotFound({ path }: { path: string }) {
   return (
-    <Page title="This page doesn't exist" lead={`Nothing lives at “${path}”. It may have moved.`} owner="Ramnan" updated="11 Dec 2026">
+    <Page title="This page doesn't exist" lead={`Nothing lives at “${path}”. It may have moved.`} owner="Design system team" updated="11 Dec 2026">
       <div className="flex flex-wrap gap-12">
         <Button size="sm" onClick={() => go("home")}>
           Go to Home
-        </Button>
-        <Button variant="secondary" size="sm" onClick={() => go("home/all-pages")}>
-          See every page
         </Button>
         <Button variant="secondary" size="sm" onClick={() => openPanel("chat")}>
           Ask a person
@@ -106,8 +103,8 @@ function view(route: Route): ReactNode {
 }
 
 /** Pages whose address can name one of their sections after a slash, e.g. `screen/check`,
-    `changelog/c-drawer`, `brand-guidelines/changes`, `home/all-pages`. The app scrolls to it. */
-const SECTIONED = new Set(["home", "screen", "changelog", "brand-guidelines"]);
+    `changelog/c-drawer`, `brand-guidelines/changes`, `home/also`. The app scrolls to it. */
+const SECTIONED = new Set(["home", "screen", "changelog", "brand-guidelines", "setup", "roles", "workflows"]);
 
 /** What counts as "the same page": tabs and sections inside a page don't reset the scroll. */
 function pageKey(route: Route): string {
@@ -187,7 +184,6 @@ export default function App() {
         <div key={key} className="flex grow flex-col">
           {view(route)}
         </div>
-        {route.page === "home" && <SiteFoot />}
       </main>
       <ChatPanel />
       <ProtoPanel />

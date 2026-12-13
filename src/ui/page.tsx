@@ -80,16 +80,17 @@ export interface ActionStep {
   action?: ReactNode;
 }
 
-export function ActionSteps({ items }: { items: ActionStep[] }) {
+/** `side` puts each step's link at the right end of its row, so the links line up to scan and click. */
+export function ActionSteps({ items, side = false }: { items: ActionStep[]; side?: boolean }) {
   return (
-    <ol className="ad-steps">
+    <ol className="ad-steps" data-side={side || undefined}>
       {items.map((item, i) => (
         <li key={i}>
           <Typography as="span" textStyle="label-md-semibold" className="ad-step-num" aria-hidden="true">
             {i + 1}
           </Typography>
-          <div className="flex min-w-0 flex-col items-start gap-8 pt-2">
-            <div className="flex flex-col gap-2">
+          <div className={side ? "flex min-w-0 grow items-center justify-between gap-24 pt-2" : "flex min-w-0 flex-col items-start gap-8 pt-2"}>
+            <div className="flex min-w-0 flex-col gap-2">
               <Typography textStyle="body-lg-regular">{item.title}</Typography>
               {item.note && (
                 <Typography textStyle="body-md-regular" color="secondary">
@@ -97,7 +98,7 @@ export function ActionSteps({ items }: { items: ActionStep[] }) {
                 </Typography>
               )}
             </div>
-            {item.action}
+            {side && item.action ? <div className="flex-none">{item.action}</div> : item.action}
           </div>
         </li>
       ))}

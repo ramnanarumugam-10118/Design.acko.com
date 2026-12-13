@@ -118,6 +118,17 @@ export function resolve(name: string, theme: "light" | "dark" = "light", hops = 
   return ref ? resolve(ref[1], theme, hops + 1) : value;
 }
 
+/** The base-palette colour a token ends at, for one theme: follows var(--x) references to the last name.
+    Undefined when the value is written out in the token itself. */
+export function source(name: string, theme: "light" | "dark" = "light", hops = 0): Token | undefined {
+  const token = BY_NAME.get(name);
+  if (!token || hops > 10) return undefined;
+  const value = theme === "dark" && token.dark !== undefined ? token.dark : token.value;
+  const ref = value.match(/^var\((--[A-Za-z0-9_-]+)\)$/);
+  if (ref) return source(ref[1], theme, hops + 1);
+  return token.layer === "primitive" ? token : undefined;
+}
+
 export function isColor(value: string): boolean {
   return /^(#|rgb|hsl|oklch)/i.test(value);
 }

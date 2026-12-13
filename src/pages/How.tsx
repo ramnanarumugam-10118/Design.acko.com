@@ -1,21 +1,83 @@
 import type { ReactNode } from "react";
+import { Card } from "@acko/card";
 import { ArrowRight } from "@acko/icons";
 import { Typography } from "@acko/typography";
 import { AI_TOOLS } from "../lib/site";
-import { A, Bullets, Ic, LinkCard, P, Section, Small, StandIn } from "../ui/basics";
-import { ActionSteps, Page } from "../ui/page";
+import { A, Bullets, CardBody, CardTitle, Ic, P, Section, Small, StandIn } from "../ui/basics";
+import { ActionSteps, Page, type TocItem } from "../ui/page";
 import { DataTable } from "../ui/table";
 
 const HOW_CRUMB = { label: "How we work", to: "how" };
 
-/** How we work: the landing page. */
+/** The three pages under How we work, with their sections. The landing page lists them; each page uses its own list as "On this page". */
+const HOW_PAGES: { to: string; title: string; desc: string; sections: TocItem[] }[] = [
+  {
+    to: "setup",
+    title: "Getting set up",
+    desc: "Access and first steps",
+    sections: [
+      { id: "g-all", label: "For everyone" },
+      { id: "g-des", label: "For designers" },
+      { id: "g-first", label: "Your first task" },
+    ],
+  },
+  {
+    to: "roles",
+    title: "Designer roles",
+    desc: "When each designer comes in",
+    sections: [
+      { id: "r-three", label: "The three roles" },
+      { id: "r-models", label: "How a designer works with your team" },
+    ],
+  },
+  {
+    to: "workflows",
+    title: "AI workflows",
+    desc: "From brief to shipped",
+    sections: [
+      { id: "f-copy", label: "Copy" },
+      { id: "f-image", label: "Image" },
+      { id: "f-ui", label: "Screen" },
+      { id: "f-dev", label: "What a developer gets" },
+    ],
+  },
+];
+
+const sectionsOf = (to: string) => HOW_PAGES.find((p) => p.to === to)?.sections ?? [];
+
+/** How we work: the landing page. One card per page, each listing what is inside it. */
 export function HowHome() {
   return (
-    <Page title="How we work" lead="Setup, who does what, and how work moves from a brief to something shipped." owner="Ramnan" updated="2 Dec 2026">
-      <div className="grid grid-cols-3 gap-16">
-        <LinkCard as="h2" to="setup" title="Getting set up" desc="Access and first steps" />
-        <LinkCard as="h2" to="roles" title="Designer roles" desc="When each designer comes in" />
-        <LinkCard as="h2" to="workflows" title="AI workflows" desc="From brief to shipped" />
+    <Page title="How we work" lead="Setup, who does what, and how work moves from a brief to something shipped." owner="Design system team" updated="14 Dec 2026">
+      <div className="ad-hub">
+        {HOW_PAGES.map((page) => (
+          <Card key={page.to} variant="primary" className="flex h-full flex-col">
+            <CardBody className="grow">
+              <div className="flex flex-col gap-4">
+                <CardTitle as="h2">
+                  <a href={`#${page.to}`} className="ad-hub-title">
+                    {page.title}
+                  </a>
+                </CardTitle>
+                <Typography textStyle="body-md-regular" color="secondary">
+                  {page.desc}
+                </Typography>
+              </div>
+              <ul className="ad-hub-list" aria-label={`In ${page.title}`}>
+                {page.sections.map((section) => (
+                  <li key={section.id}>
+                    <a href={`#${page.to}/${section.id}`} className="ad-hub-link acko-text-label-md-medium">
+                      {section.label}
+                      <Ic>
+                        <ArrowRight />
+                      </Ic>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </CardBody>
+          </Card>
+        ))}
       </div>
     </Page>
   );
@@ -27,13 +89,9 @@ export function Setup() {
       title="Getting set up"
       lead="Everything you need in your first week."
       crumbs={[HOW_CRUMB, { label: "Getting set up" }]}
-      owner="Ramnan"
+      owner="Design system team"
       updated="2 Dec 2026"
-      toc={[
-        { id: "g-all", label: "For everyone" },
-        { id: "g-des", label: "For designers" },
-        { id: "g-first", label: "Your first task" },
-      ]}
+      toc={sectionsOf("setup")}
     >
       <Section id="g-all" title="For everyone" lead="Three things to have. Each one says how to get it.">
         <ActionSteps
@@ -48,7 +106,7 @@ export function Setup() {
             },
             {
               title: "Figma, the design app: viewer access is enough to browse.",
-              action: <StandIn variant="link" label="Request Figma access" does="Opens a Slack message to Ramnan." />,
+              action: <StandIn variant="link" label="Request Figma access" does="Opens a Slack message to the design system team." />,
             },
             {
               title: "The design help channel in Slack.",
@@ -65,7 +123,7 @@ export function Setup() {
             {
               title: "Figma editor access to the ACKO library",
               note: "You know it worked when the library appears in your Assets panel.",
-              action: <StandIn variant="link" label="Request editor access" does="Opens a Slack message to Ramnan." />,
+              action: <StandIn variant="link" label="Request editor access" does="Opens a Slack message to the design system team." />,
             },
             {
               title: "Plugins",
@@ -116,12 +174,9 @@ export function Roles() {
           Not final yet. Until it is, ask in the design help channel if you're not sure which designer you need.
         </Typography>
       }
-      owner="Ramnan"
+      owner="Design system team"
       updated="2 Dec 2026 · draft"
-      toc={[
-        { id: "r-three", label: "The three roles" },
-        { id: "r-models", label: "How a designer works with your team" },
-      ]}
+      toc={sectionsOf("roles")}
     >
       <Section id="r-three" title="The three roles">
         <DataTable
@@ -131,25 +186,25 @@ export function Roles() {
               <RowName>Content designer</RowName>,
               "Words: the copy on screens, how ACKO sounds, which words we use",
               "A new journey needs copy from scratch; money, claims, policy or legal copy; bad-news messages",
-              "Atul, for copy",
+              "A content designer, for copy",
             ],
             [
               <RowName>Visual designer</RowName>,
               "Images, illustration, brand visuals, campaigns",
               "A campaign; images of people, vehicles or health; a new format with no template",
-              "Fahiz, for images and brand",
+              "A visual designer, for images and brand",
             ],
             [
               <RowName>Product designer</RowName>,
               "Whole journeys: the screens, their order, and how each one works",
               "A new set of screens customers will use; payments, claims or sign-up; a part that isn't among the ready-made ones; testing with customers",
-              "The design help channel. No one person is named yet.",
+              "The design help channel. No set reviewer yet.",
             ],
           ]}
         />
         <div className="flex flex-wrap items-start gap-12">
-          <StandIn label="Message Atul" does="Opens a Slack message to Atul." />
-          <StandIn label="Message Fahiz" does="Opens a Slack message to Fahiz." />
+          <StandIn label="Message a content designer" does="Opens a Slack message to a content designer." />
+          <StandIn label="Message a visual designer" does="Opens a Slack message to a visual designer." />
           <StandIn label="Ask a designer" does="Opens the design help channel in Slack, where product designers pick up requests." />
         </div>
       </Section>
@@ -195,14 +250,9 @@ export function Workflows() {
       title="AI workflows"
       lead="How work moves from a brief to something shipped, and where designers and developers come in."
       crumbs={[HOW_CRUMB, { label: "AI workflows" }]}
-      owner="Ramnan"
+      owner="Design system team"
       updated="2 Dec 2026 · draft"
-      toc={[
-        { id: "f-copy", label: "Copy" },
-        { id: "f-image", label: "Image" },
-        { id: "f-ui", label: "Screen" },
-        { id: "f-dev", label: "What a developer gets" },
-      ]}
+      toc={sectionsOf("workflows")}
     >
       <Section id="f-copy" title="Copy">
         <Flow
@@ -212,7 +262,7 @@ export function Workflows() {
               Content tool, on <A to="write">Write copy</A>
             </>,
             <A to="check/copy">Check if it can ship</A>,
-            "Ship, or review by Atul",
+            "Ship, or review by a content designer",
           ]}
         />
       </Section>
@@ -225,7 +275,7 @@ export function Workflows() {
               Pixagen, on <A to="image">Create an image</A>
             </>,
             <A to="check/image">Check if it can ship</A>,
-            "Ship, or review by Fahiz",
+            "Ship, or review by a visual designer",
           ]}
         />
       </Section>

@@ -1,38 +1,39 @@
 import { useState, type FormEvent } from "react";
 import { Alert } from "@acko/alert";
+import { Badge } from "@acko/badge";
 import { Button } from "@acko/button";
 import { Card } from "@acko/card";
 import { Chip } from "@acko/chip";
-import { BookOpen, ClipboardCheck, Colour, Download, Edit, ImageSparkle, Layers, Magnifier, Plus, Refresh, Share, Tech, Time } from "@acko/icons";
+import { BookOpen, CalendarDays, ClipboardCheck, Colour, Download, Edit, ImageSparkle, Layers, Magnifier, Notification, Plus, Refresh, Share, Tech, Time } from "@acko/icons";
 import { TextInput } from "@acko/text-input";
 import { Typography } from "@acko/typography";
 import { findComponents } from "../ds/find";
 import { COMPONENT_COUNTS, COMPONENTS } from "../ds/registry";
 import { go } from "../lib/router";
-import { DS_VERSION, VIEWS, teamModel, viewPhrase } from "../lib/site";
+import { DS_UPDATED, DS_VERSION, VIEWS, teamModel, viewPhrase } from "../lib/site";
 import { setState, useStore, type ViewId } from "../lib/store";
 import { A, CardBody, CardTitle, Go, Ic, LinkCard, Section, Small, StandIn, type IconType } from "../ui/basics";
-import artCheck from "../assets/home/check.svg";
-import artImage from "../assets/home/image.svg";
-import artScreen from "../assets/home/screen.svg";
+import artCheck from "../assets/home/noir-check.svg";
+import artRuleCopy from "../assets/home/noir-rule-copy.svg";
+import artRuleImage from "../assets/home/noir-rule-image.svg";
+import artRuleUi from "../assets/home/noir-rule-ui.svg";
+import artImage from "../assets/home/noir-image.svg";
+import artScreen from "../assets/home/noir-screen.svg";
+import artWrite from "../assets/home/noir-write.svg";
 import videoThumb from "../assets/home/video.svg";
-import artWrite from "../assets/home/write.svg";
-
-type Tone = "purple" | "blue" | "green" | "orange" | "pink";
 
 interface Tile {
   to: string;
   title: string;
   desc: string;
   icon: IconType;
-  tone: Tone;
-  /** A drawing of the task. Cards without one show their icon on a tile. */
+  /** A NOIR illustration of the task. Cards without one show their icon on a tile. */
   art?: string;
 }
 
-function Art({ icon: Icon, tone, art }: { icon: IconType; tone: Tone; art?: string }) {
+function Art({ icon: Icon, art }: { icon: IconType; art?: string }) {
   return (
-    <span className="ad-art" data-tone={tone}>
+    <span className="ad-art">
       {art ? (
         <img className="ad-art-img" src={art} alt="" />
       ) : (
@@ -48,18 +49,18 @@ function Art({ icon: Icon, tone, art }: { icon: IconType; tone: Tone; art?: stri
 
 /* Every card carries the name its page has in the menu: one name per thing. */
 const T: Record<string, Tile> = {
-  write: { to: "write", title: "Write copy", desc: "Words for a screen, notification or email", icon: Edit, tone: "purple", art: artWrite },
-  image: { to: "image", title: "Create an image", desc: "Banners, posts and illustrations", icon: ImageSparkle, tone: "pink", art: artImage },
-  screen: { to: "screen", title: "Build a screen with AI", desc: "Set up, build, check", icon: Tech, tone: "blue", art: artScreen },
-  check: { to: "check", title: "Check if it can ship", desc: "Ready, needs a review, or not ready", icon: ClipboardCheck, tone: "green", art: artCheck },
-  finder: { to: "finder", title: "Component finder", desc: "Search by what it does", icon: Magnifier, tone: "blue" },
-  version: { to: "version", title: "Check your version", desc: `Latest is v${DS_VERSION}`, icon: Refresh, tone: "orange" },
-  handoff: { to: "handoff", title: "Handoff and design QA", desc: "Hand a design over, then check the build", icon: Share, tone: "green" },
-  request: { to: "request", title: "Request a component", desc: "Ask for one the library doesn't have", icon: Plus, tone: "purple" },
-  components: { to: "components", title: "Components", desc: "Get the code for each one", icon: Layers, tone: "blue" },
-  changelog: { to: "changelog", title: "Changelog", desc: "Breaking changes marked", icon: Time, tone: "purple" },
-  brandGuide: { to: "brand-guidelines", title: "Brand guidelines", desc: "Answers by question: logo, colour, tone", icon: BookOpen, tone: "purple" },
-  kit: { to: "brand-kit", title: "Brand kit", desc: "Logos and files to download", icon: Download, tone: "orange" },
+  write: { to: "write", title: "Write copy", desc: "Words for a screen, notification or email", icon: Edit, art: artWrite },
+  image: { to: "image", title: "Create an image", desc: "Banners, posts and illustrations", icon: ImageSparkle, art: artImage },
+  screen: { to: "screen", title: "Build a screen with AI", desc: "Set up, build, check", icon: Tech, art: artScreen },
+  check: { to: "check", title: "Check if it can ship", desc: "Ready, needs a review, or not ready", icon: ClipboardCheck, art: artCheck },
+  finder: { to: "finder", title: "Component finder", desc: "Search by what it does", icon: Magnifier },
+  version: { to: "version", title: "Check your version", desc: `Latest is v${DS_VERSION}`, icon: Refresh },
+  handoff: { to: "handoff", title: "Handoff and design QA", desc: "Hand a design over, then check the build", icon: Share },
+  request: { to: "request", title: "Request a component", desc: "Ask for one the library doesn't have", icon: Plus },
+  components: { to: "components", title: "Components", desc: "Get the code for each one", icon: Layers },
+  changelog: { to: "changelog", title: "Changelog", desc: "Breaking changes marked", icon: Time },
+  brandGuide: { to: "brand-guidelines", title: "Brand guidelines", desc: "Answers by question: logo, colour, tone", icon: BookOpen },
+  kit: { to: "brand-kit", title: "Brand kit", desc: "Logos and files to download", icon: Download },
 };
 
 /* What each kind of visitor comes for, in one click (principle 3). */
@@ -76,6 +77,31 @@ const TITLES: Record<ViewId, string> = {
   dev: "Find the code for a design",
   brand: "Make something on brand",
 };
+
+interface Row {
+  to: string;
+  title: string;
+  desc: string;
+  /** A line icon, or `art`: a picture from the NOIR library. */
+  icon?: IconType;
+  art?: string;
+  breaking?: boolean;
+}
+
+/** The newest design system changes. Sample entries: the same ones the Changelog shows. */
+const UPDATES: Row[] = [
+  { to: "changelog/c-drawer", title: "Drawer: one prop renamed", desc: `v${DS_VERSION} · ${DS_UPDATED} · Update before you upgrade`, icon: Layers, breaking: true },
+  { to: "changelog/changelog-latest", title: "Calendar: range selection added", desc: `v${DS_VERSION} · ${DS_UPDATED}`, icon: CalendarDays },
+  { to: "changelog/changelog-latest", title: "Toast: new “undo” action", desc: `v${DS_VERSION} · ${DS_UPDATED}`, icon: Notification },
+  { to: "changelog/changelog-4-0-2", title: "Colour: tokens updated so text is easier to read", desc: "v4.0.2 · 10 Nov 2026", icon: Colour },
+];
+
+/** The three sets of rules, in the words their own pages open with. */
+const GUIDES: Row[] = [
+  { to: "rule-copy", title: "Copy rules", desc: "When copy can ship as it is, and when a content designer needs to see it.", art: artRuleCopy },
+  { to: "rule-image", title: "Image rules", desc: "When an image can ship as it is, and when a visual designer needs to see it.", art: artRuleImage },
+  { to: "rule-ui", title: "UI rules", desc: "When a screen can ship as it is, and when it needs a review.", art: artRuleUi },
+];
 
 /** Second-tier links, by the names the menu uses. */
 const ALSO: Partial<Record<ViewId, { links: [string, string][]; note: string }>> = {
@@ -159,34 +185,90 @@ export function ViewSwitch() {
   );
 }
 
-/** The walkthrough: one strip above the cards, with a thumbnail and a play button. A stand-in until the video is recorded. */
-function Video() {
+/** The walkthrough, as the banner on top of Home: the video's thumbnail on the left, what it is and a button on the right.
+    A stand-in until the video is recorded. The thumbnail does what the button does, so only the button is announced. */
+function VideoBanner() {
   const [shown, setShown] = useState(false);
+  const toggle = () => setShown((s) => !s);
   return (
-    <div className="ad-video">
-      <button type="button" className="ad-video-strip" aria-expanded={shown} onClick={() => setShown((s) => !s)}>
-        <span className="ad-video-thumb" aria-hidden="true">
-          <img src={videoThumb} alt="" />
-          <span className="ad-video-play" />
-        </span>
-        <span className="flex min-w-0 grow flex-col gap-2">
-          <Typography as="span" textStyle="label-lg-medium">
-            Watch the video
-          </Typography>
-          <Typography as="span" textStyle="body-md-regular" color="secondary">
-            What this site does and where to start.
-          </Typography>
-        </span>
-        <Typography as="span" textStyle="body-md-regular" color="secondary" className="flex-none">
-          2 min
-        </Typography>
+    <section className="ad-home-banner" aria-labelledby="home-video-title">
+      <button type="button" className="ad-video-thumb" tabIndex={-1} aria-hidden="true" onClick={toggle}>
+        <img src={videoThumb} alt="" />
+        <span className="ad-video-play" />
       </button>
-      {shown && (
-        <Typography as="p" textStyle="helper-sm-regular" color="secondary" role="status">
-          Stand-in: plays the walkthrough. It is not recorded yet.
+      <div className="ad-home-banner-text">
+        <div className="flex flex-col gap-4">
+          <Typography as="h2" textStyle="heading-2xl" id="home-video-title">
+            See how acko.design works
+          </Typography>
+          <Typography as="p" textStyle="body-lg-regular" color="secondary" className="ad-prose">
+            A 2-minute video on what this site does and where to start.
+          </Typography>
+        </div>
+        <Button size="md" aria-expanded={shown} onClick={toggle}>
+          Watch the video
+        </Button>
+        {shown && (
+          <Typography as="p" textStyle="helper-sm-regular" color="secondary" role="status">
+            Stand-in: plays the walkthrough. It is not recorded yet.
+          </Typography>
+        )}
+      </div>
+    </section>
+  );
+}
+
+/** One of the four actions under the banner: a picture on its tint, and the page's name centred under it. */
+function HomeTile({ tile, drawn }: { tile: Tile; drawn: boolean }) {
+  return (
+    <Card variant="primary" className="ad-linkcard ad-home-tile flex flex-col">
+      <CardBody className="grow">
+        <Art icon={tile.icon} art={drawn ? tile.art : undefined} />
+        <Typography as="h2" textStyle="label-lg-medium" align="center">
+          <a href={`#${tile.to}`} className="ad-card-link">
+            {tile.title}
+          </a>
         </Typography>
-      )}
-    </div>
+      </CardBody>
+    </Card>
+  );
+}
+
+/** A list of links, one per row: a small picture, a title and one line under it.
+    `tile` gives each row a wide picture tile; without it the picture is a small round one. */
+function Rows({ items, tile = false }: { items: Row[]; tile?: boolean }) {
+  return (
+    <ul className="ad-rows">
+      {items.map(({ to, title, desc, icon: Icon, art, breaking }) => (
+        <li key={title}>
+          <a href={`#${to}`} className="ad-jump">
+            <span className={tile ? "ad-row-tile" : "ad-row-dot"} aria-hidden="true">
+              {art && <img src={art} alt="" />}
+              {!art && Icon && (
+                <Ic size={24}>
+                  <Icon />
+                </Ic>
+              )}
+            </span>
+            <span className="flex min-w-0 grow flex-col gap-2">
+              <span className="flex min-w-0 items-center gap-8">
+                <Typography as="span" textStyle="label-lg-medium" className="min-w-0 truncate">
+                  {title}
+                </Typography>
+                {breaking && (
+                  <Badge color="red" size="sm" className="flex-none">
+                    Breaking
+                  </Badge>
+                )}
+              </span>
+              <Typography as="span" textStyle="body-md-regular" color="secondary" className="truncate">
+                {desc}
+              </Typography>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -200,46 +282,50 @@ export function Home() {
 
   return (
     <article className="ad-enter flex grow flex-col">
-      <header className="ad-hero">
-        <div className="ad-wrap flex flex-col gap-24">
-          {!welcomed && (
-            <Alert variant="info" title="Welcome to acko.design" dismissible onDismiss={() => setState({ welcomed: true })}>
-              {flow === "1" ? (
-                <>
-                  Home is showing tasks for {phrase}. Do something else? Switch the view in <A to="profile">Your profile</A>. It changes only Home: the menu on the left is the same for everyone.
-                </>
-              ) : (
-                <>
-                  Home is set up for {phrase}, from your answers. To see another view, change it in <A to="profile">Your profile</A>. It changes only Home: the menu on the left is the same for everyone.
-                </>
-              )}
-            </Alert>
-          )}
-          <div className="flex min-w-0 flex-col gap-8">
-            <Typography as="p" textStyle="label-lg-medium" color="secondary">
-              Hi {user?.name ?? "there"}
-            </Typography>
-            <Typography as="h1" textStyle="display-md">
-              {TITLES[view]}
-            </Typography>
-            <Typography as="p" textStyle="body-lg-regular" color="secondary" className="ad-prose">
-              Make copy, images and screens that look and sound like ACKO, and check if they can ship.
-            </Typography>
-          </div>
-        </div>
-      </header>
-
-      <div className="ad-body">
+      <div className="ad-body ad-home">
         <div className="ad-wrap flex flex-col gap-48">
+          <div className="flex flex-col gap-24">
+            {!welcomed && (
+              <Alert variant="info" title="Welcome to acko.design" dismissible onDismiss={() => setState({ welcomed: true })}>
+                {flow === "1" ? (
+                  <>
+                    Home is showing tasks for {phrase}. Do something else? Switch the view in <A to="profile">Your profile</A>. It changes only Home: the menu on the left is the same for everyone.
+                  </>
+                ) : (
+                  <>
+                    Home is set up for {phrase}, from your answers. To see another view, change it in <A to="profile">Your profile</A>. It changes only Home: the menu on the left is the same for everyone.
+                  </>
+                )}
+              </Alert>
+            )}
+            <VideoBanner />
+          </div>
+
+          <section className="flex flex-col gap-24" aria-labelledby="home-title">
+            <header className="ad-home-head">
+              <Typography as="p" textStyle="label-lg-medium" color="secondary">
+                Hi {user?.name ?? "there"}
+              </Typography>
+              <Typography as="h1" textStyle="display-md" id="home-title">
+                {TITLES[view]}
+              </Typography>
+            </header>
+            <div className="ad-home-grid">
+              {SETS[view].map((tile) => (
+                <HomeTile key={tile.title} tile={tile} drawn={drawn} />
+              ))}
+            </div>
+          </section>
+
           {view === "dev" && <FindForm />}
 
-          <div className="flex flex-col gap-16">
-            <Video />
-            <section aria-label="Start here" className="grid grid-cols-4 gap-16">
-              {SETS[view].map((tile) => (
-                <LinkCard key={tile.title} as="h2" to={tile.to} title={tile.title} desc={tile.desc} media={<Art icon={tile.icon} tone={tile.tone} art={drawn ? tile.art : undefined} />} />
-              ))}
-            </section>
+          <div className="ad-home-lists">
+            <Section id="updates" title="Latest updates from the design team">
+              <Rows items={UPDATES} />
+            </Section>
+            <Section id="guidelines" title="Guidelines">
+              <Rows items={GUIDES} tile />
+            </Section>
           </div>
 
           {(view === "des" || view === "dev") && (
@@ -253,36 +339,6 @@ export function Home() {
                 )}
               </div>
             </Section>
-          )}
-
-          {view === "des" && (
-            <Card variant="secondary">
-              <CardBody>
-                <CardTitle as="h2">Latest release: v{DS_VERSION} · 1 Dec</CardTitle>
-                <Typography textStyle="body-md-regular" color="secondary">
-                  3 changes. 1 needs you to update your file: Drawer.
-                </Typography>
-                <Go to="changelog/c-drawer">See what to change</Go>
-                <Typography textStyle="helper-sm-regular" color="secondary">
-                  Sample entry.
-                </Typography>
-              </CardBody>
-            </Card>
-          )}
-
-          {view === "dev" && (
-            <Card variant="secondary">
-              <CardBody>
-                <CardTitle as="h2">v{DS_VERSION} · 1 breaking change</CardTitle>
-                <Typography textStyle="body-md-regular" color="secondary">
-                  Drawer: one prop renamed.
-                </Typography>
-                <Go to="changelog/c-drawer">Plan your upgrade</Go>
-                <Typography textStyle="helper-sm-regular" color="secondary">
-                  Sample entry.
-                </Typography>
-              </CardBody>
-            </Card>
           )}
 
           {also && (

@@ -20,7 +20,7 @@ export function Profile() {
   if (!user) return null;
 
   return (
-    <Page title="Your profile" owner="Ramnan" updated="3 Dec 2026">
+    <Page title="Your profile" owner="Design system team" updated="3 Dec 2026">
       <div className="ad-panel flex flex-wrap items-center justify-between gap-16">
         <Avatar size={48} initials={user.name.charAt(0).toUpperCase()} name={user.name} subtext={user.email} layout="horizontal" />
         <Button
@@ -87,7 +87,7 @@ export function SearchResults({ query }: { query: string }) {
   const count = groups.reduce((n, g) => n + g.hits.length, 0);
 
   return (
-    <Page title="Search results" lead={q ? `${count} ${count === 1 ? "result" : "results"} for “${q}”` : "Type in the search box at the top of the page."} owner="Ramnan" updated="11 Dec 2026">
+    <Page title="Search results" lead={q ? `${count} ${count === 1 ? "result" : "results"} for “${q}”` : "Type in the search box at the top of the page."} owner="Design system team" updated="11 Dec 2026">
       {q && count === 0 && (
         <div className="ad-panel flex flex-col gap-8">
           <NoResults query={q} />

@@ -16,12 +16,12 @@ export function RulesHome() {
     <Page
       title="Guidelines"
       lead="What can ship as it is, what needs a review, and who reviews it. The same rules for PMs, designers and everyone else, and the same ones “Check if it can ship” uses."
-      owner="Ramnan"
+      owner="Design system team"
       updated="2 Dec 2026"
     >
       <div className="grid grid-cols-3 gap-16">
-        <LinkCard as="h2" to="rule-copy" title="Copy rules" desc="Reviewer: Atul" />
-        <LinkCard as="h2" to="rule-image" title="Image rules" desc="Reviewer: Fahiz" />
+        <LinkCard as="h2" to="rule-copy" title="Copy rules" desc="Reviewed by a content designer" />
+        <LinkCard as="h2" to="rule-image" title="Image rules" desc="Reviewed by a visual designer" />
         <LinkCard as="h2" to="rule-ui" title="UI rules" desc="Reviewer: the design help channel, until a person is named" />
       </div>
     </Page>
@@ -53,8 +53,8 @@ const RULES: Record<RuleId, Rule> = {
   copy: {
     subject: "copy",
     title: "Copy rules",
-    lead: "When copy can ship as it is, and when Atul needs to see it.",
-    owner: "Atul",
+    lead: "When copy can ship as it is, and when a content designer needs to see it.",
+    owner: "Content design",
     updated: "2 Dec 2026",
     ids: { ship: "rc-ship", dd: "rc-dd", list: "rc-list", words: "rc-words", code: "rc-code", ask: "rc-ask" },
     button: "Check your copy",
@@ -72,8 +72,8 @@ const RULES: Record<RuleId, Rule> = {
   image: {
     subject: "image",
     title: "Image rules",
-    lead: "When an image can ship as it is, and when Fahiz needs to see it.",
-    owner: "Fahiz",
+    lead: "When an image can ship as it is, and when a visual designer needs to see it.",
+    owner: "Visual design",
     updated: "28 Nov 2026",
     ids: { ship: "ri-ship", dd: "ri-dd", list: "ri-list", safe: "ri-safe", code: "ri-code", ask: "ri-ask" },
     button: "Check your image",
@@ -200,7 +200,7 @@ export function RulePage({ id, section }: { id: RuleId; section?: string }) {
             <SafeArea kind="do" />
             <SafeArea kind="dont" />
           </div>
-          <Small>The drawings are not to scale. The exact size of the safe area for each placement isn't on this page yet. Until it is, ask Fahiz.</Small>
+          <Small>The drawings are not to scale. The exact size of the safe area for each placement isn't on this page yet. Until it is, ask a visual designer.</Small>
           <div className="flex">
             <AskReviewer subject="image" />
           </div>

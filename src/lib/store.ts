@@ -23,6 +23,11 @@ export interface State {
 
 const PREFIX = "adk-";
 
+/** The sample person: "Use sample account" on the sign-in screen signs in as them. */
+export const SAMPLE_EMAIL = "kumar@acko.com";
+/** The sample person's earlier address. A browser that still has it stored moves to the current one. */
+const OLD_SAMPLE_EMAIL = "priya.sharma@acko.com";
+
 const DEFAULTS: State = {
   user: null,
   flow: "1",
@@ -44,7 +49,9 @@ function read(): State {
       // Unreadable storage: keep the default.
     }
   }
-  return next as unknown as State;
+  const state = next as unknown as State;
+  if (state.user?.email === OLD_SAMPLE_EMAIL) state.user = { email: SAMPLE_EMAIL, name: nameFromEmail(SAMPLE_EMAIL) };
+  return state;
 }
 
 let state = read();

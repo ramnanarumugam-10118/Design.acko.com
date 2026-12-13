@@ -9,10 +9,10 @@ const BRAND_CRUMB = { label: "Brand", to: "brand" };
 function NotYet() {
   return (
     <div className="flex flex-col items-start gap-12">
-      <Small>This answer is still to be moved over from the brand guidelines doc. Until it is, read it in the doc or ask Fahiz.</Small>
+      <Small>This answer is still to be moved over from the brand guidelines doc. Until it is, read it in the doc or ask a visual designer.</Small>
       <div className="flex flex-wrap items-start gap-12">
         <StandIn label="Open the doc" does="Opens the brand guidelines doc." />
-        <StandIn label="Message Fahiz" does="Opens a Slack message to Fahiz." />
+        <StandIn label="Message a visual designer" does="Opens a Slack message to a visual designer." />
       </div>
     </div>
   );
@@ -23,8 +23,8 @@ export function BrandHome() {
   return (
     <Page
       title="Brand"
-      lead="The brand guidelines and files, in one place. Three answers are still being moved here from the brand guidelines doc: each of those links to the doc and to Fahiz."
-      owner="Fahiz"
+      lead="The brand guidelines and files, in one place. Three answers are still being moved here from the brand guidelines doc: each of those links to the doc and to a visual designer."
+      owner="Visual design"
       updated="28 Nov 2026"
     >
       <div className="grid grid-cols-2 gap-16">
@@ -42,7 +42,7 @@ export function BrandGuidelines() {
       title="Brand guidelines"
       lead="Find your question. Each answer has its files beside it."
       crumbs={[BRAND_CRUMB, { label: "Brand guidelines" }]}
-      owner="Fahiz"
+      owner="Visual design"
       updated="28 Nov 2026"
       toc={[
         { id: "changes", label: "What changed" },
@@ -113,7 +113,7 @@ export function BrandKit() {
       title="Brand kit"
       lead="Logos, templates and approved imagery."
       crumbs={[BRAND_CRUMB, { label: "Brand kit" }]}
-      owner="Fahiz"
+      owner="Visual design"
       updated="28 Nov 2026"
     >
       <div className="grid grid-cols-3 gap-16">

@@ -5,7 +5,7 @@ import { RadioGroup } from "@acko/radio";
 import { TextInput } from "@acko/text-input";
 import { Typography } from "@acko/typography";
 import { TEAMS, VIEWS } from "../lib/site";
-import { nameFromEmail, setState, useStore, type ViewId } from "../lib/store";
+import { SAMPLE_EMAIL, nameFromEmail, setState, useStore, type ViewId } from "../lib/store";
 import { Brand } from "../shell/Shell";
 import { CardBody, Small, StandIn } from "../ui/basics";
 
@@ -80,7 +80,7 @@ export function SignIn() {
             <Typography as="p" textStyle="label-sm-medium" className="ad-or w-full">
               or
             </Typography>
-            <Button variant="secondary" size="md" fullWidth onClick={() => signIn("priya.sharma@acko.com")}>
+            <Button variant="secondary" size="md" fullWidth onClick={() => signIn(SAMPLE_EMAIL)}>
               Use sample account
             </Button>
             <Small>Prototype: no password, nothing is sent. Any email address works.</Small>

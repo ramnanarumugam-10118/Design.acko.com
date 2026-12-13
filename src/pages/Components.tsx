@@ -97,7 +97,7 @@ function ComponentsIndex() {
       title="Components"
       lead={`${COMPONENT_COUNT_LINE}. Open one to try it live, see when to use it, and copy its code.`}
       crumbs={[{ label: "Design system", to: "ds" }, { label: "Components" }]}
-      owner="Ramnan"
+      owner="Design system team"
       updated="11 Dec 2026"
       toc={searching ? undefined : CATEGORIES.map((c) => ({ id: c.id, label: c.label }))}
       actions={
@@ -125,7 +125,7 @@ function ComponentsIndex() {
           </Typography>
           {found.hits.length === 0 ? (
             <Small>
-              It may not exist yet. <A to="request">Request a component</A>, or ask Ramnan.
+              It may not exist yet. <A to="request">Request a component</A>, or ask the design system team.
             </Small>
           ) : (
             <div className="grid grid-cols-3 gap-16">
@@ -241,7 +241,7 @@ function ComponentPage({ doc, tab }: { doc: ComponentDoc; tab: string }) {
       title={doc.name}
       lead={doc.summary}
       crumbs={[{ label: "Design system", to: "ds" }, { label: "Components", to: "components" }, { label: doc.name }]}
-      owner="Ramnan"
+      owner="Design system team"
       updated="11 Dec 2026"
       meta={
         <>
@@ -319,12 +319,14 @@ function ComponentPage({ doc, tab }: { doc: ComponentDoc; tab: string }) {
 
         {tab === "usage" && (
           <TabPanel idBase="comp" id="usage" className="flex flex-col gap-48">
-            <Section id="when" title="When to use it">
-              <Bullets items={doc.when} />
-            </Section>
-            <Section id="not-for" title="When not to">
-              <Bullets items={doc.notFor} />
-            </Section>
+            <div className="grid grid-cols-2 items-start gap-32">
+              <Section id="when" title="When to use it">
+                <Bullets items={doc.when} />
+              </Section>
+              <Section id="not-for" title="When not to">
+                <Bullets items={doc.notFor} />
+              </Section>
+            </div>
             {doc.choose && doc.choose.length > 0 && (
               <Section id="choose" title="How to choose">
                 <Bullets items={doc.choose} />
@@ -529,7 +531,7 @@ export function Components({ slug, tab }: { slug?: string; tab?: string }) {
   const doc = findComponent(slug);
   if (!doc) {
     return (
-      <Page title="No component at this address" lead={`Nothing is called “${slug}”.`} crumbs={[{ label: "Design system", to: "ds" }, { label: "Components", to: "components" }, { label: "Not found" }]} owner="Ramnan">
+      <Page title="No component at this address" lead={`Nothing is called “${slug}”.`} crumbs={[{ label: "Design system", to: "ds" }, { label: "Components", to: "components" }, { label: "Not found" }]} owner="Design system team">
         <div className="flex flex-wrap gap-12">
           <Button size="sm" onClick={() => go("components")}>
             See all components

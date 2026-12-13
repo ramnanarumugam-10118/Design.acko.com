@@ -224,7 +224,7 @@ export function StandIn({
   size = "sm",
 }: {
   label: string;
-  /** What the real button would do, e.g. "Opens a Slack message to Atul." */
+  /** What the real button would do, e.g. "Opens the design help channel in Slack." */
   does: string;
   /** `link` is a text button with an arrow: the type used for the action under a step. */
   variant?: "primary" | "secondary" | "ghost" | "link";
@@ -247,31 +247,40 @@ export function StandIn({
 
 /* ── Do and don't ─────────────────────────────────────────── */
 
+/** A two-column table: what to do on the left, what not to do on the right, one pair per row. */
 export function DoDont({ pairs }: { pairs: [ReactNode, ReactNode][] }) {
   return (
-    <div className="grid grid-cols-2 gap-12">
-      {pairs.map(([good, bad], i) => (
-        <div key={i} className="contents">
-          <div className="ad-do">
-            <span className="ad-do-mark ad-cta acko-text-label-md-semibold">
-              <Ic>
-                <Tick />
-              </Ic>
-              Do
-            </span>
-            <Typography textStyle="body-md-regular">{good}</Typography>
-          </div>
-          <div className="ad-dont">
-            <span className="ad-dont-mark ad-cta acko-text-label-md-semibold">
-              <Ic>
-                <Close />
-              </Ic>
-              Don't
-            </span>
-            <Typography textStyle="body-md-regular">{bad}</Typography>
-          </div>
-        </div>
-      ))}
+    <div className="acko-table-wrapper">
+      <table className="acko-table ad-dodont">
+        <thead>
+          <tr className="acko-table-row">
+            <th scope="col" className="acko-table-head acko-text-label-sm-semibold">
+              <span className="ad-do-mark ad-cta">
+                <Ic>
+                  <Tick />
+                </Ic>
+                Do
+              </span>
+            </th>
+            <th scope="col" className="acko-table-head acko-text-label-sm-semibold">
+              <span className="ad-dont-mark ad-cta">
+                <Ic>
+                  <Close />
+                </Ic>
+                Don't
+              </span>
+            </th>
+          </tr>
+        </thead>
+        <tbody className="acko-table-body">
+          {pairs.map(([good, bad], i) => (
+            <tr key={i} className="acko-table-row">
+              <td className="acko-table-cell acko-text-body-md-regular">{good}</td>
+              <td className="acko-table-cell acko-text-body-md-regular">{bad}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }

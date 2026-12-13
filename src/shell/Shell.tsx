@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type RefObject } from "react";
 import { Avatar } from "@acko/avatar";
 import { Button } from "@acko/button";
-import { Magnifier, Messages, Settings } from "@acko/icons";
+import { Magnifier, Settings } from "@acko/icons";
 import { Separator } from "@acko/separator";
 import { Switch } from "@acko/switch";
 import { TextInput } from "@acko/text-input";
@@ -293,9 +293,6 @@ export function Header() {
       <Brand />
       <SearchBox />
       <div className="ad-header-end">
-        <Button variant="secondary" size="sm" iconLeft={<Messages />} onClick={() => openPanel("chat")}>
-          Talk to design
-        </Button>
         <Account />
       </div>
     </header>
@@ -374,85 +371,5 @@ export function SideNav({ path }: { path: string }) {
         </Button>
       </div>
     </nav>
-  );
-}
-
-/* ── Site footer (Home only): every page in one place ─────── */
-
-const FOOT: { title: string; links: [string, string][] }[] = [
-  {
-    title: "Actions",
-    links: [
-      ["write", "Write copy"],
-      ["image", "Create an image"],
-      ["screen", "Build a screen with AI"],
-      ["check", "Check if it can ship"],
-    ],
-  },
-  {
-    title: "Guidelines",
-    links: [
-      ["rule-copy", "Copy rules"],
-      ["rule-image", "Image rules"],
-      ["rule-ui", "UI rules"],
-    ],
-  },
-  {
-    title: "How we work",
-    links: [
-      ["setup", "Getting set up"],
-      ["roles", "Designer roles"],
-      ["workflows", "AI workflows"],
-    ],
-  },
-  {
-    title: "Design system",
-    links: [
-      ["foundations", "Foundations"],
-      ["components", "Components"],
-      ["finder", "Component finder"],
-      ["version", "Check your version"],
-      ["request", "Request a component"],
-      ["handoff", "Handoff and design QA"],
-      ["plugins", "Plugins"],
-      ["changelog", "Changelog"],
-    ],
-  },
-  {
-    title: "Brand",
-    links: [
-      ["brand-guidelines", "Brand guidelines"],
-      ["brand-kit", "Brand kit"],
-    ],
-  },
-];
-
-export function SiteFoot() {
-  return (
-    <div className="ad-sitefoot">
-      <div className="ad-wrap flex flex-col gap-40">
-        <nav id="all-pages" className="ad-foot-cols ad-section ad-focus" aria-label="All pages">
-          {FOOT.map((col) => (
-            <div key={col.title} className="flex flex-col gap-12">
-              <Typography as="p" textStyle="label-md-semibold">
-                {col.title}
-              </Typography>
-              <ul>
-                {col.links.map(([to, label]) => (
-                  <li key={to}>
-                    <A to={to} className="acko-text-body-md-regular">
-                      {label}
-                    </A>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </nav>
-        <Typography as="p" textStyle="display-2xl" className="ad-wordmark" aria-hidden="true">
-          acko.design
-        </Typography>
-      </div>
-    </div>
   );
 }

@@ -9,18 +9,19 @@
   --ad-text-w: 720px;
   --ad-hero-thumb-w: 320px;
   --ad-hero-thumb-h: 176px;
-  --ad-video-thumb-w: 128px;
-  --ad-video-thumb-h: 72px;
+  --ad-art-w: 112px;
+  --ad-video-w: 224px;
   --ad-auth-w: 440px;
   --ad-phone-w: 375px;
-  --ad-controls-w: 288px;
   --ad-answer-w: 400px;
   --ad-search-w: 560px;
   --ad-upload-h: 160px;
   --ad-placeholder-h: 240px;
   --ad-canvas-h: 208px;
-  --ad-stage-h: 320px;
+  --ad-stage-h: 240px;
   --ad-acct-w: 264px;
+  --ad-chat-w: 400px;
+  --ad-chat-h: 600px;
   --ad-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
 }
 
@@ -391,6 +392,58 @@ html.no-transitions *::after {
   margin: 0 auto;
 }
 
+/* A landing page: one card per page under it, listing that page's sections. */
+.ad-hub {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing16);
+}
+
+.ad-hub-title {
+  border-radius: var(--radiusMd);
+  color: var(--textPrimary);
+  text-decoration: none;
+  transition: color var(--durationBase) var(--easingStandard);
+}
+
+.ad-hub-list {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ad-hub-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing12);
+  padding: var(--spacing12) 0;
+  border-top: var(--borderHairline) solid var(--borderDefaultSoft);
+  color: var(--textPrimary);
+  text-decoration: none;
+  transition: color var(--durationBase) var(--easingStandard);
+}
+
+.ad-hub-list > li:last-child > .ad-hub-link {
+  padding-bottom: 0;
+}
+
+.ad-hub-title:focus-visible,
+.ad-hub-link:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--borderFocus);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ad-hub-title:hover,
+  .ad-hub-link:hover {
+    color: var(--textLinkDefault);
+  }
+}
+
 /* The header and the body are one surface: no line between them. */
 .ad-hero {
   padding: var(--spacing48) var(--spacing40) var(--spacing8);
@@ -468,20 +521,6 @@ html.no-transitions *::after {
   border-top: var(--borderHairline) solid var(--borderDefaultSoft);
 }
 
-.ad-sitefoot {
-  padding: var(--spacing48) var(--spacing40) var(--spacing40);
-  border-top: var(--borderHairline) solid var(--borderDefaultSoft);
-  background: var(--surfacePageSecondary);
-}
-
-.ad-wordmark {
-  color: var(--textTertiary);
-  font-size: var(--typefaceSize11xl);
-  line-height: var(--typefaceLineHeight12xl);
-  font-weight: var(--typefaceWeightSemibold);
-  user-select: none;
-}
-
 /* Page enter: small rise + fade, eased out. */
 .ad-enter {
   animation: ad-enter var(--durationSlow) var(--easingDecelerate) both;
@@ -501,7 +540,8 @@ html.no-transitions *::after {
 @media (prefers-reduced-motion: reduce) {
   .ad-enter,
   .ad-pop,
-  .ad-toast {
+  .ad-toast,
+  .ad-chat {
     animation-name: ad-fade;
   }
 }
@@ -644,6 +684,20 @@ html.no-transitions *::after {
   color: var(--textStatusError);
 }
 
+/* Do and don't as a table: two equal columns, text starting at the top of each cell. */
+.ad-dodont {
+  table-layout: fixed;
+}
+
+.ad-dodont .acko-table-cell {
+  vertical-align: top;
+}
+
+.ad-dodont .acko-table-head + .acko-table-head,
+.ad-dodont .acko-table-cell + .acko-table-cell {
+  border-left: var(--borderHairline) solid var(--tableBorder);
+}
+
 .ad-verdict {
   padding: var(--spacing24);
   border-radius: var(--radius5xl);
@@ -694,6 +748,11 @@ html.no-transitions *::after {
   display: flex;
   gap: var(--spacing12);
   align-items: flex-start;
+}
+
+/* With the link at the end of the row, the list runs the full width so the links sit on the right edge. */
+.ad-steps[data-side] {
+  max-width: none;
 }
 
 .ad-flow {
@@ -915,22 +974,49 @@ html.no-transitions *::after {
   min-width: 0;
 }
 
+/* The playground is one box in three bands: the preview, its settings, the code.
+   The preview keeps one height and centres the component, so nothing floats off to a corner. */
 .ad-play {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--ad-controls-w);
+  display: flex;
+  flex-direction: column;
 }
 
 .ad-play > .ad-canvas {
   min-height: var(--ad-stage-h);
-  border-top-right-radius: 0;
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
 }
 
+/* Settings: choices in the wide column, text fields and switches in the narrow one. */
 .ad-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--spacing20) var(--spacing32);
+  padding: var(--spacing20) var(--spacing24) var(--spacing24);
+  border-top: var(--borderHairline) solid var(--borderDefaultSoft);
+  border-bottom-left-radius: inherit;
+  border-bottom-right-radius: inherit;
+  background: var(--surfaceCardDefault);
+}
+
+.ad-controls-head {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing16);
+}
+
+.ad-controls-col {
   display: flex;
   flex-direction: column;
   gap: var(--spacing20);
-  padding: var(--spacing20);
-  border-left: var(--borderHairline) solid var(--borderDefaultSoft);
+  min-width: 0;
+}
+
+.ad-controls-col[data-solo] {
+  grid-column: 1 / -1;
 }
 
 .ad-frame-bar {
@@ -1022,7 +1108,7 @@ html.no-transitions *::after {
 .ad-swatch-pair {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  height: var(--spacing64);
+  height: var(--spacing96);
   border-bottom: var(--borderHairline) solid var(--borderDefaultSoft);
 }
 
@@ -1063,6 +1149,12 @@ html.no-transitions *::after {
   flex-direction: column;
   gap: var(--spacing2);
   padding: var(--spacing12);
+}
+
+/* On a token card the colour leads and the job comes next. The name is the quiet last line. */
+.ad-swatch-text .ad-token-name {
+  color: var(--textSecondary);
+  font-size: var(--typefaceSizeXs);
 }
 
 .ad-token-name {
@@ -1109,20 +1201,6 @@ html.no-transitions *::after {
   flex: none;
   border-radius: var(--radiusLg);
   border: var(--borderHairline) solid var(--borderDefaultStrong);
-}
-
-.ad-bar {
-  height: var(--spacing16);
-  min-width: var(--borderHairline);
-  border-radius: var(--radiusSm);
-  background: var(--surfaceBrandStrong);
-}
-
-.ad-radius-tile {
-  width: var(--spacing80);
-  height: var(--spacing80);
-  background: var(--surfaceBrandSubtle);
-  border: var(--borderControl) solid var(--borderBrandDefault);
 }
 
 .ad-shadow-tile {
@@ -1231,6 +1309,8 @@ html.no-transitions *::after {
 
 /* ── Picture tiles on cards ─────────────────────────────── */
 
+/* One tint for every tile: purple, a step stronger than the Home banner behind the cards. */
+
 .ad-art {
   flex: 1;
   align-self: stretch;
@@ -1241,37 +1321,11 @@ html.no-transitions *::after {
   color: var(--textAccentPurple);
 }
 
-.ad-art[data-tone="blue"] {
-  background: var(--surfaceAccentBlueSubtle);
-  color: var(--textAccentBlue);
-}
-
-.ad-art[data-tone="green"] {
-  background: var(--surfaceAccentGreenSubtle);
-  color: var(--textAccentGreen);
-}
-
-.ad-art[data-tone="orange"] {
-  background: var(--surfaceAccentOrangeSubtle);
-  color: var(--textAccentOrange);
-}
-
-.ad-art[data-tone="pink"] {
-  background: var(--surfaceAccentPinkSubtle);
-  color: var(--textAccentPink);
-}
-
-/* A drawing fills the picture area; the tinted ground shows through around it. */
-.ad-art:has(> .ad-art-img) {
-  position: relative;
-}
-
+/* A NOIR illustration sits centred on the tint, at one size. */
 .ad-art-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  width: var(--ad-art-w);
+  height: var(--ad-art-w);
+  object-fit: contain;
 }
 
 .ad-art-tile {
@@ -1319,14 +1373,46 @@ html.no-transitions *::after {
 
 /* ── Foundations: palette, shadows ──────────────────────── */
 
-.ad-ramp {
-  flex: 1;
-  min-width: 0;
-  height: var(--spacing40);
-  padding: 0;
+/* Base palette: one strip per colour, edge to edge, so the colour is what you see first.
+   Each step carries its number and hex in small text, set in a step of the same colour. */
+.ad-hue {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing8);
+}
+
+.ad-hue-ramp {
+  display: grid;
+  overflow: hidden;
   border: var(--borderHairline) solid var(--borderDefaultSoft);
-  border-radius: var(--radiusLg);
+  border-radius: var(--radius3xl);
+}
+
+.ad-ramp {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  min-width: 0;
+  height: var(--spacing80);
+  padding: var(--spacing8) var(--spacing6);
+  border: 0;
+  text-align: left;
+  white-space: nowrap;
   cursor: pointer;
+  transition: box-shadow var(--durationBase) var(--easingStandard);
+}
+
+/* The ring sits inside the step, in the step's own text colour, so it shows on every colour. */
+.ad-ramp:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ad-ramp:hover {
+    box-shadow: inset 0 0 0 2px currentColor;
+  }
 }
 
 .ad-shadow-grid {
@@ -1438,6 +1524,110 @@ html.no-transitions *::after {
   background: var(--surfaceBrandSubtle);
 }
 
+/* The floating button, bottom right, with its tooltip. The chat window opens above it. */
+
+.ad-fab {
+  position: fixed;
+  right: var(--spacing24);
+  bottom: var(--spacing24);
+  z-index: var(--zSticky);
+  display: flex;
+  align-items: center;
+}
+
+.ad-fab-btn {
+  display: inline-flex;
+  border-radius: var(--radiusFull);
+  box-shadow: var(--elevationModal);
+}
+
+.ad-fab-btn .acko-button {
+  border-radius: var(--radiusFull);
+}
+
+.ad-fab-tip {
+  position: absolute;
+  right: calc(100% + var(--spacing12));
+  top: 50%;
+  transform: translateY(-50%);
+  padding: var(--spacing6) var(--spacing12);
+  border-radius: var(--radiusLg);
+  background: var(--tooltipBg);
+  color: var(--tooltipText);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--durationBase) var(--easingAccelerate),
+    visibility var(--durationBase) var(--easingAccelerate);
+}
+
+/* Shown on keyboard focus and on hover, after a short wait. Not while the chat is open. */
+.ad-fab:not([data-open]):has(:focus-visible) .ad-fab-tip {
+  opacity: 1;
+  visibility: visible;
+  transition-timing-function: var(--easingDecelerate);
+  transition-delay: calc(var(--durationFast) * 1.5);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ad-fab:not([data-open]):hover .ad-fab-tip {
+    opacity: 1;
+    visibility: visible;
+    transition-timing-function: var(--easingDecelerate);
+    transition-delay: calc(var(--durationFast) * 1.5);
+  }
+}
+
+/* The chat window: a floating card that rises from the button. */
+.ad-chat {
+  --ad-chat-gap: calc(var(--spacing24) + var(--spacing56) + var(--spacing12));
+  position: fixed;
+  right: var(--spacing24);
+  bottom: var(--ad-chat-gap);
+  z-index: var(--zSticky);
+  display: flex;
+  flex-direction: column;
+  width: var(--ad-chat-w);
+  max-width: calc(100vw - var(--spacing48));
+  height: var(--ad-chat-h);
+  max-height: calc(100vh - var(--ad-chat-gap) - var(--spacing24));
+  overflow: hidden;
+  border: var(--borderHairline) solid var(--borderDefaultSoft);
+  border-radius: var(--radius5xl);
+  background: var(--surfaceCardDefault);
+  box-shadow: var(--elevationModal);
+  animation: ad-toast-in var(--durationSlow) var(--easingDecelerate) both;
+}
+
+.ad-chat-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing12);
+  padding: var(--spacing16) var(--spacing16) var(--spacing16) var(--spacing20);
+  border-bottom: var(--borderHairline) solid var(--borderDefaultSoft);
+}
+
+.ad-chat-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing24);
+  padding: var(--spacing20);
+  overflow-y: auto;
+}
+
+.ad-chat-foot {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing8);
+  padding: var(--spacing12) var(--spacing16);
+  border-top: var(--borderHairline) solid var(--borderDefaultSoft);
+}
+
 /* ── Sign in and the two questions ──────────────────────── */
 
 .ad-auth {
@@ -1473,23 +1663,6 @@ html.no-transitions *::after {
   flex: 1;
   height: var(--borderHairline);
   background: var(--borderDefaultSoft);
-}
-
-/* ── Home ───────────────────────────────────────────────── */
-
-.ad-foot-cols {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: var(--spacing24);
-}
-
-.ad-foot-cols ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing8);
 }
 
 .ad-check-mark[data-state="ok"] {
@@ -1663,28 +1836,219 @@ html.no-transitions *::after {
 /* ── Foundations (review fixes) ─────────────────────────── */
 
 /* Column templates for the scale lists, built from spacing tokens. */
-.ad-cols-ramp {
-  grid-template-columns: var(--spacing96) minmax(0, 1fr);
+/* ── Foundations: the specimen leads, the name is the quiet line ── */
+
+/* Typeface: one cell per weight. */
+.ad-weights {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  overflow: hidden;
+  border: var(--borderHairline) solid var(--borderDefaultSoft);
+  border-radius: var(--radius5xl);
+  background: var(--surfaceCardDefault);
 }
 
-.ad-cols-scale {
-  grid-template-columns: calc(var(--spacing80) * 2) var(--spacing64) minmax(0, 1fr);
+.ad-weight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing4);
+  min-width: 0;
+  padding: var(--spacing24);
+  border: 0;
+  border-left: var(--borderHairline) solid var(--borderDefaultSoft);
+  background: transparent;
+  color: var(--textPrimary);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--durationBase) var(--easingStandard);
 }
 
-.ad-cols-radius {
-  grid-template-columns: var(--spacing64) calc(var(--spacing80) * 2) var(--spacing96) minmax(0, 1fr);
+.ad-weight:first-child {
+  border-left: 0;
+}
+
+.ad-weight-aa {
+  margin-bottom: var(--spacing8);
+}
+
+.ad-weight .ad-token-name,
+.ad-corner-name {
+  color: var(--textSecondary);
+  font-size: var(--typefaceSizeXs);
+}
+
+.ad-weight:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--borderFocus);
+}
+
+/* Text styles: the sample is the first and widest column. The other three keep a set width. */
+.ad-type-table .acko-table {
+  table-layout: fixed;
+}
+
+.ad-type-table .acko-table-head:nth-child(2) {
+  width: calc(var(--spacing64) * 2);
+}
+
+.ad-type-table .acko-table-head:nth-child(3) {
+  width: calc(var(--spacing52) * 2);
+}
+
+.ad-type-table .acko-table-head:nth-child(4) {
+  width: calc(var(--spacing44) * 4);
+}
+
+.ad-sample {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing2);
+  min-width: 0;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radiusMd);
+  background: transparent;
+  color: var(--textPrimary);
+  text-align: left;
+  cursor: pointer;
+}
+
+.ad-sample > * {
+  max-width: 100%;
+}
+
+.ad-sample-cap {
+  color: var(--textSecondary);
+  transition: color var(--durationBase) var(--easingStandard);
+}
+
+/* Spacing: every size as one bar, so the scale reads as a staircase. */
+.ad-stairs {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--spacing4);
+  padding: var(--spacing24) var(--spacing16) var(--spacing16);
+  border: var(--borderHairline) solid var(--borderDefaultSoft);
+  border-radius: var(--radius5xl);
+  background: var(--surfaceCardDefault);
+}
+
+.ad-stair {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing8);
+  min-width: 0;
+  padding: 0 0 var(--spacing4);
+  border: 0;
+  border-radius: var(--radiusMd);
+  background: transparent;
+  color: var(--textPrimary);
+  cursor: pointer;
+  transition: background-color var(--durationBase) var(--easingStandard);
+}
+
+.ad-stair-well {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  height: var(--spacing96);
+  border-bottom: var(--borderHairline) solid var(--borderDefaultStrong);
+}
+
+.ad-stair-bar {
+  width: 100%;
+  border-radius: var(--radiusSm) var(--radiusSm) 0 0;
+  background: var(--surfaceBrandStrong);
+}
+
+.ad-stair:focus-visible,
+.ad-corner:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--borderFocus);
+}
+
+/* A gap drawn between two blocks, and a line drawn at its own width. */
+.ad-gap {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+.ad-gap > span {
+  width: var(--spacing16);
+  height: var(--spacing24);
+  border-radius: var(--radiusSm);
+  background: var(--surfaceBrandStrong);
+}
+
+.ad-line {
+  display: block;
+  width: var(--spacing64);
+  border-top: 0 solid var(--textPrimary);
+}
+
+/* Radius: one corner per size, seven to a row. */
+.ad-corners {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--spacing24) var(--spacing16);
+  padding: var(--spacing24);
+  border: var(--borderHairline) solid var(--borderDefaultSoft);
+  border-radius: var(--radius5xl);
+  background: var(--surfaceCardDefault);
+}
+
+.ad-corner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing2);
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radiusMd);
+  background: transparent;
+  color: var(--textPrimary);
+  text-align: left;
+  cursor: pointer;
+}
+
+.ad-corner-tile {
+  width: 100%;
+  height: var(--spacing80);
+  margin-bottom: var(--spacing8);
+  border: solid var(--borderBrandDefault);
+  border-width: var(--borderControl) 0 0 var(--borderControl);
+  background: var(--surfaceBrandSubtle);
+  transition: background-color var(--durationBase) var(--easingStandard);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ad-weight:hover,
+  .ad-stair:hover {
+    background: var(--surfaceCardMuted);
+  }
+
+  .ad-sample:hover .ad-sample-cap {
+    color: var(--textLinkDefault);
+  }
+
+  .ad-corner:hover .ad-corner-tile {
+    background: var(--surfaceBrandRampLight);
+  }
 }
 
 .ad-cols-motion {
-  grid-template-columns: calc(var(--spacing96) * 2) minmax(0, 1fr) minmax(0, 1.4fr);
+  grid-template-columns: minmax(0, 1fr) calc(var(--spacing96) * 2) minmax(0, 1.2fr);
 }
 
 .ad-cols-token {
   grid-template-columns: var(--spacing24) minmax(0, 1.1fr) minmax(0, 1.3fr) minmax(0, 0.7fr);
-}
-
-.ad-cols-type {
-  grid-template-columns: calc(var(--spacing80) * 3) minmax(0, 1fr);
 }
 
 /* One line of sample text per style: long samples are cut, not wrapped. */
@@ -1696,12 +2060,6 @@ html.no-transitions *::after {
 }
 
 /* One corner of a shape, so 40px, 48px and fully round can be told apart. */
-.ad-radius-tile {
-  width: var(--spacing64);
-  height: var(--spacing64);
-  border-width: var(--borderControl) 0 0 var(--borderControl);
-}
-
 /* A shape inside a shape: card radius 24, padding 16, inner radius 8. */
 .ad-nest {
   flex: none;
@@ -1803,13 +2161,6 @@ html.no-transitions *::after {
   background: var(--surfaceCardDefault);
 }
 
-/* The playground stage keeps its own height and stays in view while the settings beside it scroll. */
-.ad-play > .ad-canvas {
-  align-self: start;
-  position: sticky;
-  top: calc(var(--spacing64) + var(--spacing40) + var(--spacing16));
-}
-
 /* A coloured picture fills its card's picture area edge to edge; only live previews get the inset. */
 .ad-thumb:has(> .ad-art) {
   padding: 0;
@@ -1829,29 +2180,6 @@ html.no-transitions *::after {
   background: var(--surfaceCardDefault);
 }
 
-/* The ground belongs to the playground row, not the stage: a short stage leaves no blank block
-   under it, and a square stage no longer paints over the card's rounded corners. */
-.ad-play {
-  background-color: var(--surfacePagePrimary);
-  background-image: radial-gradient(var(--borderDefaultStrong) var(--borderHairline), transparent var(--borderHairline));
-  background-size: var(--spacing16) var(--spacing16);
-}
-
-.ad-play:has(> .ad-canvas[data-fill="true"]),
-.ad-play:has(.acko-table-wrapper, .acko-accordion, .ad-steps, .ad-tabs) {
-  background-image: none;
-}
-
-.ad-play > .ad-canvas {
-  background: none;
-}
-
-.ad-controls {
-  background: var(--surfaceCardDefault);
-  border-top-right-radius: inherit;
-  border-bottom-right-radius: inherit;
-}
-
 /* The first tab's label and underline start on the page edge. */
 .ad-tabs > .ad-tab:first-child {
   margin-left: calc(var(--spacing12) * -1);
@@ -1865,6 +2193,9 @@ html.no-transitions *::after {
 /* Pressed states */
 .ad-nav a:active,
 .ad-row:active,
+.ad-weight:active,
+.ad-stair:active,
+.ad-corner:active,
 .ad-opt:active,
 .ad-icon-cell:active,
 .ad-swatch:active,
@@ -1889,47 +2220,69 @@ html.no-transitions *::after {
   overflow-wrap: anywhere;
 }
 
-/* ── Home: the walkthrough video, a strip above the cards ── */
+/* ── Home: the video banner on top, the four actions under it, then the latest updates ── */
 
-.ad-video {
+/* Home runs the full width of the main area, 48px in from each side.
+   Other pages keep a centred column; Home drops that limit. */
+.ad-body.ad-home {
+  padding-left: var(--spacing48);
+  padding-right: var(--spacing48);
+}
+
+.ad-home > .ad-wrap {
+  max-width: none;
+}
+
+/* The banner: a soft purple panel with the video's thumbnail on the left and its words on the right.
+   Full width, and kept low (a small thumbnail, 16px of padding) so the actions under it sit high on the page. */
+.ad-home-banner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, var(--ad-video-w)) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--spacing40);
+  padding: var(--spacing16);
+  border-radius: var(--radius5xl);
+  background: var(--surfaceAccentPurpleSubtleAlt);
+  overflow: hidden;
+}
+
+/* One large soft disc runs off the right edge, so the panel is not a flat block of colour. */
+.ad-home-banner::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: calc(-1 * var(--spacing96));
+  width: 40%;
+  aspect-ratio: 1;
+  border-radius: var(--radiusFull);
+  background: var(--surfaceAccentPurpleSubtle);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.ad-home-banner-text {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: var(--spacing8);
-}
-
-.ad-video-strip {
-  display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--spacing16);
-  width: 100%;
-  padding: var(--spacing12) var(--spacing24) var(--spacing12) var(--spacing12);
-  border: var(--borderHairline) solid var(--borderDefaultSoft);
-  border-radius: var(--radius5xl);
-  background: var(--surfaceCardDefault);
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  transition: border-color var(--durationBase) var(--easingStandard);
 }
 
-.ad-video-strip:focus-visible {
-  outline: none;
-  box-shadow:
-    0 0 0 2px var(--surfacePagePrimary),
-    0 0 0 4px var(--borderFocus);
-}
-
+/* The thumbnail is a button: a click anywhere on it does what "Watch the video" does. */
 .ad-video-thumb {
   position: relative;
-  flex: none;
+  z-index: 1;
   display: block;
-  width: var(--ad-video-thumb-w);
-  height: var(--ad-video-thumb-h);
-  /* The strip's radius less its padding, so the two corners stay parallel. */
-  border-radius: calc(var(--radius5xl) - var(--spacing12));
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius3xl);
   overflow: hidden;
   background: var(--surfaceBrandStrong);
+  cursor: pointer;
 }
 
 .ad-video-thumb img {
@@ -1944,8 +2297,8 @@ html.no-transitions *::after {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: var(--spacing32);
-  height: var(--spacing32);
+  width: var(--spacing40);
+  height: var(--spacing40);
   border-radius: var(--radiusFull);
   background: var(--surfaceStaticWhiteFixed);
   box-shadow: var(--shadowM);
@@ -1963,21 +2316,116 @@ html.no-transitions *::after {
   background: var(--buttonFillPrimaryDefault);
   clip-path: polygon(0 0, 100% 50%, 0 100%);
   /* A triangle's weight sits left of its box, so it is nudged right to look centred. */
-  transform: translate(-40%, -50%);
+  transform: translate(-40%, -50%) scale(1.25);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .ad-video-strip:hover {
-    border-color: var(--borderDefaultMedium);
-  }
-
-  .ad-video-strip:hover .ad-video-play {
+  .ad-video-thumb:hover .ad-video-play {
     transform: translate(-50%, -50%) scale(1.06);
   }
 }
 
-.ad-video-strip:active .ad-video-play {
+.ad-video-thumb:active .ad-video-play {
   transform: translate(-50%, -50%) scale(0.96);
+}
+
+/* The greeting and the question, over the four actions. */
+.ad-home-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing4);
+}
+
+.ad-home-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--spacing16);
+}
+
+/* Action cards: 12px of padding, so the picture's corners (12px) run parallel to the card's (24px). */
+.ad-home-tile > .acko-card__body {
+  align-items: stretch;
+  gap: var(--spacing12);
+  padding: var(--spacing12) var(--spacing12) var(--spacing16);
+}
+
+.ad-home-tile .ad-art {
+  flex: none;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--radius2xl);
+  overflow: hidden;
+}
+
+/* Two lists side by side: the latest updates, and the guidelines. */
+.ad-home-lists {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--spacing24);
+}
+
+.ad-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A row is one link. Its hover fill runs 8px past the text on each side, so the text stays on the column's edge. */
+.ad-jump {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing16);
+  margin: 0 calc(-1 * var(--spacing8));
+  padding: var(--spacing8);
+  border-radius: var(--radius3xl);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color var(--durationBase) var(--easingStandard);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ad-jump:hover {
+    background-color: var(--surfacePageSecondary);
+  }
+}
+
+.ad-jump:active {
+  background-color: var(--surfacePageSecondary);
+}
+
+.ad-jump:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--dropdownFocusRing);
+}
+
+.ad-row-dot,
+.ad-row-tile {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surfaceAccentPurpleSubtle);
+  color: var(--textAccentPurple);
+}
+
+.ad-row-dot {
+  width: var(--spacing48);
+  height: var(--spacing48);
+  border-radius: var(--radiusFull);
+}
+
+.ad-row-tile {
+  width: var(--spacing96);
+  height: var(--spacing64);
+  border-radius: var(--radius2xl);
+}
+
+.ad-row-tile img {
+  width: var(--spacing48);
+  height: var(--spacing48);
 }
 
 /* ── Write copy and Create an image: the content tool takes the whole page ── */

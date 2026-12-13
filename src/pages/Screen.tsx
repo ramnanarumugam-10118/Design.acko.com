@@ -1,73 +1,104 @@
 import { Alert } from "@acko/alert";
-import { AI_TOOLS } from "../lib/site";
-import { A, Go, P, Section, Small, StandIn, TwoLists } from "../ui/basics";
+import { ArrowRight, Clipboard, Download } from "@acko/icons";
+import { ACKO_RULE, IT_PORTAL, SKILLS_ZIP } from "../lib/setup";
+import { A, Ic, P, Section, Small, StandIn, Steps } from "../ui/basics";
+import { copyText } from "../ui/feedback";
 import { ActionSteps, Page } from "../ui/page";
 import { NextStep } from "./Tools";
 
-/** Build a screen with AI: an article page (title, lead, sections, "On this page").
+/** The link at the end of a set-up step: a label with an icon after it. */
+const ACTION = "ad-link ad-cta acko-text-label-md-medium";
+
+/** Build a screen with AI: the steps from ACKO's design-to-code SOP, as two short lists.
+    Each set-up step keeps its link at the right end of its row, so the three links line up to scan and click.
     It ends the way the other actions do: with "Check if it can ship".
     Other pages link to its sections as `screen/{id}`, e.g. `screen/check` for the UI checker. */
 export function Screen() {
   return (
     <Page
       title="Build a screen with AI"
-      lead={`Set up once, build in ${AI_TOOLS}, then check if it can ship.`}
-      owner="Ramnan"
-      updated="2 Dec 2026"
+      lead="Set up Claude Code once. After that, every screen is the same five steps, from a prompt to a dev handoff."
+      owner="Design system team"
+      updated="14 Dec 2026"
       toc={[
         { id: "setup", label: "Set up, once" },
-        { id: "can-i", label: "Can I build this myself?" },
-        { id: "build", label: "Build" },
+        { id: "build", label: "Build a screen" },
         { id: "check", label: "Check your screen" },
       ]}
     >
-      <Section id="setup" title="Set up, once" lead={`You need Figma (the design app), ${AI_TOOLS} (the AI tool that writes the code) and the design-to-code tool that joins them.`}>
+      <Section id="setup" title="Set up, once" lead="About five minutes. Do this before you build your first screen.">
         <ActionSteps
+          side
           items={[
             {
-              title: "Ask Ramnan for access to Figma and to ACKO's code.",
-              note: "You know it worked when you can open ACKO's ready-made parts in Figma.",
-              action: <StandIn variant="link" label="Ask for access" does="Opens a Slack message to Ramnan." />,
+              title: "Raise a request with the IT team.",
+              note: "Ask for Claude Code on ACKO's enterprise plan. Don't use a personal account.",
+              action: (
+                <a className={ACTION} href={IT_PORTAL} target="_blank" rel="noreferrer">
+                  Open the IT Services portal
+                  <Ic>
+                    <ArrowRight />
+                  </Ic>
+                </a>
+              ),
             },
             {
-              title: `Install the design-to-code tool in ${AI_TOOLS}, and log in.`,
-              note: "You know it worked when it shows your name. Stuck? Ask Ramnan.",
-              action: <StandIn variant="link" label="Get the tool" does="Opens the install page for the design-to-code tool." />,
+              title: "Add the ACKO rule to Claude Code.",
+              note: "Paste it into Claude Code and send.",
+              action: (
+                <button type="button" className={ACTION} onClick={() => void copyText(ACKO_RULE, "ACKO rule copied")}>
+                  Copy the ACKO rule
+                  <Ic>
+                    <Clipboard />
+                  </Ic>
+                </button>
+              ),
             },
             {
-              title: "In the design-to-code tool, link your Figma file to a project.",
-              note: "You know it worked when the project lists your file.",
-              action: <StandIn variant="link" label="Open your projects" does="Opens the list of projects in the design-to-code tool." />,
-            },
-            {
-              title: "Open the sample screen and run it.",
-              note: "You know it worked when the sample screen looks like ACKO.",
-              action: <StandIn variant="link" label="Open the sample" does="Opens the sample screen in the design-to-code tool." />,
+              title: "Install ACKO's design skill files.",
+              note: "Unzip into ~/.claude/skills/acko-design-system, then start a new session.",
+              action: (
+                <a className={ACTION} href={SKILLS_ZIP} download>
+                  Download the skill files
+                  <Ic>
+                    <Download />
+                  </Ic>
+                </a>
+              ),
             },
           ]}
         />
       </Section>
 
-      <Section id="can-i" title="Can I build this myself?">
-        <TwoLists
-          left={{
-            title: "Yes, on your own",
-            tone: "green",
-            items: ["Prototypes to show an idea", "Internal tools", "Screens built only from ready-made ACKO parts (buttons, cards, fields), used as they come"],
-          }}
-          right={{
-            title: "Bring in a product designer",
-            tone: "blue",
-            items: ["A new set of screens customers will use, or a big redesign", "Payments, claims or sign-up", "A part that isn't among the ready-made ones", "Anything that needs testing with customers"],
-          }}
-        />
-      </Section>
-
-      <Section id="build" title="Build">
-        <Alert variant="info" title={`This happens in ${AI_TOOLS}, not on this site.`}>
-          Components is the list of ACKO's ready-made parts. Each part you can install has a line to copy into your AI tool, so it builds with the real part and not a look-alike.
+      <Section id="build" title="Build a screen">
+        <Alert variant="warning" title="Connect to the ACKO Dev VPN first">
+          Without it, the install hangs or fails.
         </Alert>
-        <Go to="components">Components</Go>
+        <Steps
+          items={[
+            {
+              title: "Prompt Claude.",
+              note: "Describe the screen in plain words and include “ACKO”, like “Build an ACKO claims status page”. Be specific about the layout.",
+            },
+            {
+              title: "Claude builds the screen.",
+              note: "It sets up the project if it needs to, and writes the screen with ACKO's components. This takes 30 seconds to 2 minutes.",
+            },
+            {
+              title: "Review it in the browser.",
+              note: "Claude starts the screen and gives you a link. Check the layout, the type, the spacing, a smaller window and dark mode.",
+            },
+            {
+              title: "Review with design.",
+              note: "A designer does a final visual pass: components, icons, tokens and edge cases.",
+            },
+            {
+              title: "Hand off to dev.",
+              note: "Create a branch, push it and share the link with short notes or a Loom. Dev reviews, merges and ships.",
+            },
+          ]}
+        />
+        <Small>Stuck? Ask in #design-systems on Slack.</Small>
       </Section>
 
       <Section id="check" title="Check your screen">

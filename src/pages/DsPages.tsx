@@ -14,7 +14,7 @@ import { CopyButton } from "../ui/feedback";
 import { Page } from "../ui/page";
 
 const DS_CRUMB = { label: "Design system", to: "ds" };
-const DS_OWNER = "Ramnan";
+const DS_OWNER = "Design system team";
 
 /** A name the reader will see on their screen: a panel, a button, a tool. */
 function Name({ children }: { children: ReactNode }) {
@@ -223,8 +223,8 @@ export function RequestComponent() {
           <CardBody>
             {sent !== null ? (
               <div ref={doneRef} tabIndex={-1} className="ad-focus flex w-full flex-col items-start gap-12 rounded-lg">
-                <Alert variant="success" title={`Request sent to Ramnan: “${sent}”`}>
-                  Ramnan replies within two working days. You'll see it in the Changelog if it's built.
+                <Alert variant="success" title={`Request sent to the design system team: “${sent}”`}>
+                  The team replies within two working days. You'll see it in the Changelog if it's built.
                   <br />
                   Stand-in: nothing is sent in this prototype.
                 </Alert>
@@ -291,8 +291,8 @@ export function RequestComponent() {
       <Section id="q-next" title="What happens next">
         <Steps
           items={[
-            { title: "Ramnan reviews it within two working days and replies to you." },
-            { title: "If it's accepted, it's designed in Figma and built in code.", note: "If it isn't, Ramnan's reply says why and what to use instead." },
+            { title: "The design system team reviews it within two working days and replies to you." },
+            { title: "If it's accepted, it's designed in Figma and built in code.", note: "If it isn't, the reply says why and what to use instead." },
             {
               title: (
                 <>
@@ -380,7 +380,7 @@ export function Plugins() {
         <P>
           Install guides will appear here as each one is released, and in What changed on <A to="home">Home</A>.
         </P>
-        <P>Plugins are owned and approved by Ramnan.</P>
+        <P>Plugins are owned and approved by the design system team.</P>
       </div>
     </Page>
   );

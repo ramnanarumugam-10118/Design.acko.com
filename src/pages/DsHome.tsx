@@ -33,7 +33,7 @@ export function DsHome() {
         </>
       }
       actions={<StandIn label="Open in Figma" does="Opens the full Umbrella library in Figma: foundations, components, icons, patterns." />}
-      owner="Ramnan"
+      owner="Design system team"
       updated={DS_UPDATED}
     >
       <Section id="find" title="Find your way">
@@ -102,7 +102,7 @@ export function Finder({ initial = "" }: { initial?: string }) {
       title="Component finder"
       lead="Search by name or by what it does, such as “pick a date” or “show an error”."
       crumbs={[{ label: "Design system", to: "ds" }, { label: "Component finder" }]}
-      owner="Ramnan"
+      owner="Design system team"
       updated="11 Dec 2026"
       actions={
         <div className="w-480">

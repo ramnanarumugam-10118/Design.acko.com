@@ -19,8 +19,8 @@ const PAGES: Hit[] = [
   { group: "Actions", title: "Build a screen with AI", desc: "Set up, build, check", to: "screen", keys: "build screen ui prototype design to code ai figma make page app cursor claude set up install access product designer" },
   { group: "Actions", title: "ACKO UI checker", desc: "An add-on for the Chrome browser that finds problems in a screen you built", to: "screen/check", keys: "acko ui checker chrome plugin add-on addon extension check build screen" },
   { group: "Actions", title: "Check if it can ship", desc: "Ready, needs a review, or not ready", to: "check", keys: "check ship review approve approval can i use go live launch release ok agency sign off" },
-  { group: "Guidelines", title: "Copy rules", desc: "When copy needs a review by Atul", to: "rule-copy", keys: "copy rules button text voice tone jargon words review atul" },
-  { group: "Guidelines", title: "Image rules", desc: "When images need a review by Fahiz", to: "rule-image", keys: "image rules picture banner safe area logo review fahiz" },
+  { group: "Guidelines", title: "Copy rules", desc: "When copy needs a review", to: "rule-copy", keys: "copy rules button text voice tone jargon words review content designer" },
+  { group: "Guidelines", title: "Image rules", desc: "When images need a review", to: "rule-image", keys: "image rules picture banner safe area logo review visual designer" },
   { group: "Guidelines", title: "UI rules", desc: "When screens need a review", to: "rule-ui", keys: "ui rules screen accessibility contrast tap component changed custom" },
   { group: "How we work", title: "Getting set up", desc: "Access and first steps", to: "setup", keys: "setup set up access onboarding install first week new joiner" },
   { group: "How we work", title: "Designer roles", desc: "When each designer comes in", to: "roles", keys: "designer role embedded consultant content visual product who" },
@@ -35,7 +35,7 @@ const PAGES: Hit[] = [
   { group: "Design system", title: "Plugins", desc: "Figma plugins, in progress", to: "plugins", keys: "plugin figma extension install guide" },
   { group: "Brand", title: "Brand guidelines", desc: "Logo, colour, type, voice", to: "brand-guidelines", keys: "brand guidelines logo colour color font type voice marketing what changed doc" },
   { group: "Brand", title: "Brand kit", desc: "Logos and files to download", to: "brand-kit", keys: "brand kit download logo files template deck" },
-  { group: "Talk to design", title: "Who to ask", desc: "Ask a question, or go straight to a person", to: "talk", keys: "who ask human person people someone contact help talk speak support question atul fahiz ramnan designer slack channel" },
+  { group: "Talk to design", title: "Who to ask", desc: "Ask a question, or go straight to a person", to: "talk", keys: "who ask human person people someone contact help talk speak support question designer slack channel" },
 ];
 
 const INDEX: Hit[] = [

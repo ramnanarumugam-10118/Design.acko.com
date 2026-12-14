@@ -1,8 +1,7 @@
 import { Alert } from "@acko/alert";
-import { ArrowRight, Clipboard, Download } from "@acko/icons";
-import { ACKO_RULE, IT_PORTAL, SKILLS_ZIP } from "../lib/setup";
+import { ArrowRight, Download } from "@acko/icons";
+import { ACKO_SKILL_FILE, ACKO_SKILL_FILE_NAME, IT_PORTAL } from "../lib/setup";
 import { A, Ic, P, Section, Small, StandIn, Steps } from "../ui/basics";
-import { copyText } from "../ui/feedback";
 import { ActionSteps, Page } from "../ui/page";
 import { NextStep } from "./Tools";
 
@@ -10,7 +9,7 @@ import { NextStep } from "./Tools";
 const ACTION = "ad-link ad-cta acko-text-label-md-medium";
 
 /** Build a screen with AI: the steps from ACKO's design-to-code SOP, as two short lists.
-    Each set-up step keeps its link at the right end of its row, so the three links line up to scan and click.
+    Each set-up step keeps its link at the right end of its row, so the links line up to scan and click.
     It ends the way the other actions do: with "Check if it can ship".
     Other pages link to its sections as `screen/{id}`, e.g. `screen/check` for the UI checker. */
 export function Screen() {
@@ -43,23 +42,11 @@ export function Screen() {
               ),
             },
             {
-              title: "Add the ACKO rule to Claude Code.",
-              note: "Paste it into Claude Code and send.",
+              title: "Download the ACKO skill file and paste it into the Claude Code chat.",
+              note: "That's all you do. Claude saves the ACKO rule and installs the design skill files.",
               action: (
-                <button type="button" className={ACTION} onClick={() => void copyText(ACKO_RULE, "ACKO rule copied")}>
-                  Copy the ACKO rule
-                  <Ic>
-                    <Clipboard />
-                  </Ic>
-                </button>
-              ),
-            },
-            {
-              title: "Install ACKO's design skill files.",
-              note: "Unzip into ~/.claude/skills/acko-design-system, then start a new session.",
-              action: (
-                <a className={ACTION} href={SKILLS_ZIP} download>
-                  Download the skill files
+                <a className={ACTION} href={ACKO_SKILL_FILE} download={ACKO_SKILL_FILE_NAME}>
+                  Download the skill file
                   <Ic>
                     <Download />
                   </Ic>

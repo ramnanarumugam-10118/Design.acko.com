@@ -65,7 +65,7 @@ const T: Record<string, Tile> = {
 
 /* What each kind of visitor comes for, in one click (principle 3). */
 const SETS: Record<ViewId, Tile[]> = {
-  pm: [T.write, T.image, T.screen, T.check],
+  pm: [T.screen, T.image, T.write, T.check],
   des: [T.finder, T.version, T.handoff, T.request],
   dev: [T.components, T.version, T.handoff, T.changelog],
   brand: [T.brandGuide, T.kit, T.image, T.check],
